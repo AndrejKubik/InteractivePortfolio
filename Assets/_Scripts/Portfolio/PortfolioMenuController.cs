@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using Snek.AudioManager;
 using Snek.SingletonManager;
@@ -72,10 +73,17 @@ public class PortfolioMenuController : SnekMonoBehaviour
         _projectOverviewMenu.Initialize(new PortfolioProjectOverview.Data(
             project,
             _menuSlideDuration,
-            OnPrepareProjectOverviewDemoVideo));
+            OnPrepareProjectOverviewDemoVideo,
+            OnFailPrepareProjectOverviewDemoVideo));
     }
 
     private void OnPrepareProjectOverviewDemoVideo()
+    {
+        SlideTransformHorizontally(_projectOverviewMenuTransform, 0f)
+            .OnComplete(OnProjectOverviewSlideIn);
+    }
+
+    private void OnFailPrepareProjectOverviewDemoVideo()
     {
         SlideTransformHorizontally(_projectOverviewMenuTransform, 0f)
             .OnComplete(OnProjectOverviewSlideIn);

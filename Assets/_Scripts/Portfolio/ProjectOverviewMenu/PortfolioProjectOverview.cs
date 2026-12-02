@@ -16,12 +16,14 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
         public readonly PortfolioProject Project;
         public readonly float SlideDuration;
         public readonly Action OnPrepareDemoVideo;
+        public readonly Action OnFailPrepareDemoVideo;
 
-        public Data(PortfolioProject project, float slideDuration, Action onPrepareDemoVideo)
+        public Data(PortfolioProject project, float slideDuration, Action onPrepareDemoVideo, Action onFailPrepareDemoVideo)
         {
             Project = project;
             SlideDuration = slideDuration;
             OnPrepareDemoVideo = onPrepareDemoVideo;
+            OnFailPrepareDemoVideo = onFailPrepareDemoVideo;
         }
     }
 
@@ -56,12 +58,14 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
     private PortfolioProject _project = null;
     private float _slideDuration = 0f;
     private Action _onPrepareDemoVideo = null;
+    private Action _onFailPrepareDemoVideo = null;
 
     public void PrepareInitializationData(Data data)
     {
         _project = data.Project;
         _slideDuration = data.SlideDuration;
         _onPrepareDemoVideo = data.OnPrepareDemoVideo;
+        _onFailPrepareDemoVideo = data.OnFailPrepareDemoVideo;
     }
 
     protected override void OnInitialize()
@@ -104,6 +108,9 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
 
         if (_onPrepareDemoVideo == null)
             FailValidation("Demo video preparation callback not assigned.");
+
+        if (_onFailPrepareDemoVideo == null)
+            FailValidation("Demo video preparation fail callback not assigned.");
     }
 
     protected override void OnInitializationSuccess()
@@ -121,7 +128,8 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
             _project.GetVideoDemoUrl(),
             _project.GetYoutubeDemoUrl(),
             _slideDuration,
-            OnVideoDemoPrepared));
+            OnVideoDemoPrepared,
+            OnFailPrepareVideoDemo));
 
         _backToAllProjectsButton.SetExternalCallback(_eventManager.RequestShowAllProjects);
     }
@@ -154,6 +162,11 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
             _videoDemo.SetFullscreenMode(false, true);
         else
             _eventManager.RequestShowAllProjects();
+    }
+
+    private void OnFailPrepareVideoDemo()
+    {
+        _onFailPrepareDemoVideo.Invoke();
     }
 
     private void OnVideoDemoPrepared()

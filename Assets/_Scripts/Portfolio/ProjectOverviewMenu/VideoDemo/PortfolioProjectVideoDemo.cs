@@ -17,14 +17,16 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         public readonly string VideoUrl;
         public readonly string YouTubeUrl;
         public readonly float SlideDuration;
-        public readonly Action OnVideoPrepared;
+        public readonly Action OnPrepareVideo;
+        public readonly Action OnFailPrepareVideo;
 
-        public Data(string videoUrl, string youtubeUrl, float slideDuration, Action onVideoPrepared)
+        public Data(string videoUrl, string youTubeUrl, float slideDuration, Action onPrepareVideo, Action onFailPrepareVideo)
         {
             VideoUrl = videoUrl;
-            YouTubeUrl = youtubeUrl;
+            YouTubeUrl = youTubeUrl;
             SlideDuration = slideDuration;
-            OnVideoPrepared = onVideoPrepared;
+            OnPrepareVideo = onPrepareVideo;
+            OnFailPrepareVideo = onFailPrepareVideo;
         }
     }
 
@@ -47,7 +49,8 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     private string _videoUrl = string.Empty;
     private string _youTubeUrl = string.Empty;
     private float _slideDuration = 0f;
-    private Action _onVideoPrepared = null;
+    private Action _onPrepareVideo = null;
+    private Action _onFailPrepareVideo = null;
 
     private PortfolioProjectVideoPlayerController _videoPlayerController;
     private PortfolioProjectVideoPreviewController _videoPreviewController;
@@ -79,7 +82,8 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         _videoUrl = data.VideoUrl;
         _youTubeUrl = data.YouTubeUrl;
         _slideDuration = data.SlideDuration;
-        _onVideoPrepared = data.OnVideoPrepared;
+        _onPrepareVideo = data.OnPrepareVideo;
+        _onFailPrepareVideo = data.OnFailPrepareVideo;
     }
 
     protected override void OnInitialize()
@@ -98,7 +102,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         if (string.IsNullOrWhiteSpace(_youTubeUrl))
             FailValidation("Invalid youitube URL provided.");
 
-        if (_onVideoPrepared == null)
+        if (_onPrepareVideo == null)
             FailValidation("Video prepared callback not assigned.");
 
         ValidateEssentialComponent(_videoPlayer, nameof(_videoPlayer));
@@ -206,7 +210,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         _videoPreviewController.SetRenderTexture(renderTexture);
         _videoPreviewController.FitVideoPreviewToScreen();
 
-        _onVideoPrepared?.Invoke();
+        _onPrepareVideo?.Invoke();
 
         StartFadeVolumeTween(0f, _savedVolume);
 
