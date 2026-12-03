@@ -75,7 +75,8 @@ namespace Snek.Utilities
 
         internal void Dispose()
         {
-            OnDispose();
+            if (_isValid)
+                OnDispose();
         }
 
         protected virtual void OnDispose()

@@ -89,13 +89,14 @@ namespace Snek.Utilities
 
         private void OnDestroy()
         {
-            OnDispose();
+            if (_initializationProcess != null)
+                StopCoroutine(_initializationProcess);
+
+            if (_isValid)
+                OnDispose();
 
             foreach (SnekMonoSubcomponent subcomponent in _subcomponents)
                 subcomponent.Dispose();
-
-            if (_initializationProcess != null)
-                StopCoroutine(_initializationProcess);
         }
 
         /// <summary>
