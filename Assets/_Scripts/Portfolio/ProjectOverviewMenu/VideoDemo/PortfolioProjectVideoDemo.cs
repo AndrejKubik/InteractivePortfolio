@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using Snek.SingletonManager;
 using Snek.Utilities;
 using UnityEngine;
 using UnityEngine.Video;
@@ -33,6 +32,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     [Space(10f)]
     [SerializeField] private VideoPlayer _videoPlayer;
     [SerializeField] private OpenURLButton _watchOnYouTubeButton;
+    [SerializeField] private PortfolioProjectVideoUnavailableCover _videoUnavailableCover;
 
     [Space(10f)]
     [SerializeField] private Sprite _mutedSymbol;
@@ -105,8 +105,12 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         if (_onPrepareVideo == null)
             FailValidation("Video prepared callback not assigned.");
 
+        if (_onFailPrepareVideo == null)
+            FailValidation("Video prepared callback not assigned.");
+
         ValidateEssentialComponent(_videoPlayer, nameof(_videoPlayer));
         ValidateEssentialComponent(_watchOnYouTubeButton, nameof(_watchOnYouTubeButton));
+        ValidateEssentialComponent(_videoUnavailableCover, nameof(_videoUnavailableCover));
 
         ValidateEssentialComponent(_mutedSymbol, nameof(_mutedSymbol));
         ValidateEssentialComponent(_unmutedSymbol, nameof(_unmutedSymbol));
@@ -120,7 +124,8 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     {
         _videoPlayerController.Initialize(new PortfolioProjectVideoPlayerController.Data(
             _videoUrl,
-            OnVideoPrepared));
+            OnPrepareVideo,
+            OnFailPrepareVideo));
 
         _watchOnYouTubeButton.Initialize(new OpenURLButton.Data(_youTubeUrl));
 
@@ -200,8 +205,10 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         _activeVolumeTween = DOVirtual.Float(startValue, endValue, _slideDuration, SetAudioVolume);
     }
 
-    private void OnVideoPrepared(VideoPlayer source)
+    private void OnPrepareVideo(VideoPlayer source)
     {
+        ShowVideoUnavailableCover(false);
+
         RenderTexture renderTexture = CreateRenderTexture((int)source.width, (int)source.height);
 
         _videoPlayer.targetTexture = renderTexture;
@@ -216,6 +223,23 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
 
         _videoPlayerController.PlayVideo();
         _videoControlsPanelController.SetPlayPauseButtonSymbol(_pauseSymbol);
+    }
+
+    private void OnFailPrepareVideo()
+    {
+        ShowVideoUnavailableCover(true);
+
+        _videoUnavailableCover.Initialize(new PortfolioProjectVideoUnavailableCover.Data(_youTubeUrl));
+
+        _videoPreviewController.ApplyAspectRatioToVideoRect(1080, 1920);
+        _videoPreviewController.FitVideoPreviewToScreen();
+
+        _onFailPrepareVideo.Invoke();
+    }
+
+    private void ShowVideoUnavailableCover(bool newState)
+    {
+        _videoUnavailableCover.gameObject.SetActive(newState);
     }
 
     private void OnPlayPauseButtonClick()

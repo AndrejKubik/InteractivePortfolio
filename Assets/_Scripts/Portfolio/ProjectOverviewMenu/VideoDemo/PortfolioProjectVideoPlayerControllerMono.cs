@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Snek.Utilities;
 using UnityEngine;
@@ -12,11 +13,13 @@ public class PortfolioProjectVideoPlayerController : SnekMonoBehaviour, ISnekIni
     {
         public readonly string VideoURL;
         public readonly OnVideoPreparedCallback OnVideoPrepared;
+        public readonly Action OnVideoPrepareFailed;
 
-        public Data(string videoURL, OnVideoPreparedCallback onVideoPrepared)
+        public Data(string videoURL, OnVideoPreparedCallback onVideoPrepared, Action onVideoPrepareFailed)
         {
             VideoURL = videoURL;
             OnVideoPrepared = onVideoPrepared;
+            OnVideoPrepareFailed = onVideoPrepareFailed;
         }
     }
 
@@ -25,6 +28,7 @@ public class PortfolioProjectVideoPlayerController : SnekMonoBehaviour, ISnekIni
     private string _videoURL = string.Empty;
     
     private OnVideoPreparedCallback _onVideoPrepared;
+    private Action _onVideoPrepareFailed;
 
     private float _videoTotalTime = 0f;
     public bool IsVideoSeeking { get; private set; }
@@ -39,6 +43,7 @@ public class PortfolioProjectVideoPlayerController : SnekMonoBehaviour, ISnekIni
     {
         _videoURL = data.VideoURL;
         _onVideoPrepared = data.OnVideoPrepared;
+        _onVideoPrepareFailed = data.OnVideoPrepareFailed;
     }
 
     protected override void Validate()
@@ -50,6 +55,9 @@ public class PortfolioProjectVideoPlayerController : SnekMonoBehaviour, ISnekIni
 
         if (_onVideoPrepared == null)
             FailValidation("Video prepared callback not assigned.");
+
+        if (_onVideoPrepareFailed == null)
+            FailValidation("Video prepare failed callback not assigned.");
     }
 
     protected override void OnInitializationSuccess()
@@ -176,5 +184,7 @@ public class PortfolioProjectVideoPlayerController : SnekMonoBehaviour, ISnekIni
     private void OnVideoErrorReceived(VideoPlayer source, string message)
     {
         Debug.LogError(message, source.gameObject);
+
+        _onVideoPrepareFailed.Invoke();
     }
 }

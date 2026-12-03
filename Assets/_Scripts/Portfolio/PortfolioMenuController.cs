@@ -79,11 +79,15 @@ public class PortfolioMenuController : SnekMonoBehaviour
 
     private void OnPrepareProjectOverviewDemoVideo()
     {
-        SlideTransformHorizontally(_projectOverviewMenuTransform, 0f)
-            .OnComplete(OnProjectOverviewSlideIn);
+        ShowProjectOverviewMenu();
     }
 
     private void OnFailPrepareProjectOverviewDemoVideo()
+    {
+        ShowProjectOverviewMenu();
+    }
+
+    private void ShowProjectOverviewMenu()
     {
         SlideTransformHorizontally(_projectOverviewMenuTransform, 0f)
             .OnComplete(OnProjectOverviewSlideIn);
