@@ -1,19 +1,22 @@
-using System;
 using Snek.GameUI;
-using Snek.SingletonManager;
 using Snek.Utilities;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(ScrollRect))]
 [RequireComponent(typeof(SnekUIPointerInputDispatcher))]
+[RequireComponent(typeof(SnekUIMouseScrollInputDispatcher))]
 [UseSnekInspector]
 public class AllProjectsMenu : SnekMonoBehaviour
 {
     private ScrollRect _scrollRect;
     private SnekUIPointerInputDispatcher _pointerInputDispatcher;
+    private SnekUIMouseScrollInputDispatcher _mouseScrollInputDispatcher;
 
     private PortfolioCategory[] _portfolioCategories = null;
+
+    [SerializeField] private float _scrollSensitivity = 10f;
 
     protected override bool IsInitializedInStart() // initialized in start to ensure correct UI layout calculations
     {
@@ -24,6 +27,7 @@ public class AllProjectsMenu : SnekMonoBehaviour
     {
         GetEssentialComponent(out _scrollRect);
         GetEssentialComponent(out _pointerInputDispatcher);
+        GetEssentialComponent(out _mouseScrollInputDispatcher);
 
         _portfolioCategories = GetComponentsInChildren<PortfolioCategory>(true);
     }
@@ -36,7 +40,14 @@ public class AllProjectsMenu : SnekMonoBehaviour
 
     protected override void OnInitializationSuccess()
     {
+        _mouseScrollInputDispatcher.Initialize(new SnekUIMouseScrollInputDispatcher.Data(OnMouseScroll));
+
         foreach (PortfolioCategory category in _portfolioCategories)
             category.Initialize(new PortfolioCategory.Data(_scrollRect, _pointerInputDispatcher));
+    }
+
+    private void OnMouseScroll(PointerEventData eventData)
+    {
+        _scrollRect.velocity -= eventData.scrollDelta * _scrollSensitivity;
     }
 }

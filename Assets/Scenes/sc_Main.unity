@@ -2614,6 +2614,7 @@ GameObject:
   - component: {fileID: 990974716}
   - component: {fileID: 990974720}
   - component: {fileID: 990974719}
+  - component: {fileID: 990974721}
   m_Layer: 5
   m_Name: AllProjectsMenu
   m_TagString: Untagged
@@ -2663,7 +2664,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 0
   m_Viewport: {fileID: 902583769}
   m_HorizontalScrollbar: {fileID: 346553095}
   m_VerticalScrollbar: {fileID: 1905894198}
@@ -2736,6 +2737,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9579990323c0043be6eb0ae636e24e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllProjectsMenu
+  _scrollSensitivity: 30
+--- !u!114 &990974721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990974714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 929b4789f3a621045ab90e954291a25f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIMouseScrollInputDispatcher
 --- !u!1 &1040744202
 GameObject:
   m_ObjectHideFlags: 0
