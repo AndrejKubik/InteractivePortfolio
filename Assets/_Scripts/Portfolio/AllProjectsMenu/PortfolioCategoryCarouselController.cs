@@ -25,7 +25,6 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
     }
 
     private EventManager _eventManager;
-    private ScreenManager _screenManager;
 
     private PortfolioCategoryCarousel _projectButtonsCarousel;
 
@@ -46,7 +45,6 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
     protected override void OnInitialize()
     {
         SnekSingletonManager.GetSingleton(out _eventManager);
-        SnekSingletonManager.GetSingleton(out _screenManager);
 
         GetEssentialComponent(out _projectButtonsCarousel);
     }
@@ -56,7 +54,6 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
         ValidateEssentialComponent(_buttonPrefab, nameof(_buttonPrefab));
 
         ValidateEssentialComponent(_eventManager, nameof(_eventManager));
-        ValidateEssentialComponent(_screenManager, nameof(_screenManager));
 
         if (_projects.Count < 1)
             FailValidation("No projects assigned.");
@@ -79,18 +76,11 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
         _projectButtonsCarousel.Initialize(new PortfolioCategoryCarousel.Data(_elementWidth, _elementHeight));
 
         _projectButtonsCarousel.OnVerticalDrag += _onVerticalDrag;
-        _screenManager.OnScreenSizeChanged += OnScreenSizeChange;
-    }
-
-    private void OnScreenSizeChange()
-    {
-        _projectButtonsCarousel.Initialize(new PortfolioCategoryCarousel.Data(_elementWidth, _elementHeight));
     }
 
     protected override void OnDispose()
     {
         _projectButtonsCarousel.OnVerticalDrag -= _onVerticalDrag;
-        _screenManager.OnScreenSizeChanged += OnScreenSizeChange;
     }
 
     private void CreateProjectButton(PortfolioProjectData project)
