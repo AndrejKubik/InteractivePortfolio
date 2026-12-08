@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Snek.GameUI;
 using Snek.Utilities;
@@ -10,13 +11,13 @@ public class PortfolioCategory : SnekMonoBehaviour, ISnekInitializableWithData<P
 {
     public readonly struct Data
     {
-        public readonly ScrollRect ParentScrollRect;
         public readonly SnekUIPointerInputDispatcher PointerInputDispatcher;
+        public readonly Action<float> OnVerticalDrag;
 
-        public Data(ScrollRect parentScrollRect, SnekUIPointerInputDispatcher pointerInputDispatcher)
+        public Data(SnekUIPointerInputDispatcher pointerInputDispatcher, Action<float> onVerticalDrag)
         {
-            ParentScrollRect = parentScrollRect;
             PointerInputDispatcher = pointerInputDispatcher;
+            OnVerticalDrag = onVerticalDrag;
         }
     }
 
@@ -29,15 +30,13 @@ public class PortfolioCategory : SnekMonoBehaviour, ISnekInitializableWithData<P
     [Space(10f)]
     [SerializeField] private List<PortfolioProjectData> _projects = new();
 
-    private ScrollRect _parentScrollRect;
     private SnekUIPointerInputDispatcher _pointerInputDispatcher;
-    
-    private float _parentScrollRectVelocityY;
+    private Action<float> _onVerticalDrag;
 
     public void PrepareInitializationData(Data data)
     {
-        _parentScrollRect = data.ParentScrollRect;
         _pointerInputDispatcher = data.PointerInputDispatcher;
+        _onVerticalDrag = data.OnVerticalDrag;
     }
 
     protected override void Validate()
@@ -50,8 +49,10 @@ public class PortfolioCategory : SnekMonoBehaviour, ISnekInitializableWithData<P
         if (_projects.Count < 1)
             FailValidation("No projects assigned to the category.");
         
-        ValidateEssentialComponent(_parentScrollRect, nameof(_parentScrollRect));
         ValidateEssentialComponent(_pointerInputDispatcher, nameof(_pointerInputDispatcher));
+
+        if (_onVerticalDrag == null)
+            FailValidation("No vertical drag callback assigned.");
     }
 
     protected override void OnInitializationSuccess()
@@ -66,47 +67,14 @@ public class PortfolioCategory : SnekMonoBehaviour, ISnekInitializableWithData<P
             _projectButtonPrefab));
     }
 
-    private void Update()
-    {
-        if (_pointerInputDispatcher.IsDragging)
-        {
-            _parentScrollRectVelocityY = 0f;
-
-            return;
-        }
-
-        if (_projectButtonsCarouselController.IsDraggingCarousel())
-            return;
-
-        ApplyVerticalInertiaToParentScrollRect();
-        MoveParentScrollViewVertically(_parentScrollRectVelocityY * Time.deltaTime);
-    }
-
     protected void OnEndlessCarouselVerticalDrag(float deltaY)
     {
-        if (!_pointerInputDispatcher.IsDragging)
-            MoveParentScrollViewVertically(deltaY);
+        //if (!_pointerInputDispatcher.IsDragging)
+            _onVerticalDrag.Invoke(deltaY);
     }
 
-    private void MoveParentScrollViewVertically(float deltaY)
+    public bool IsDraggingCarousel()
     {
-        RectTransform scrollRectContent = _parentScrollRect.content;
-
-        float maxY = Mathf.Max(0f, scrollRectContent.rect.height - _parentScrollRect.viewport.rect.height);
-
-        Vector2 newScrollPosition = scrollRectContent.anchoredPosition;
-        newScrollPosition.y = Mathf.Clamp(newScrollPosition.y + deltaY, 0f, maxY);
-
-        scrollRectContent.anchoredPosition = newScrollPosition;
-
-        if (newScrollPosition.y <= 0f || newScrollPosition.y >= maxY)
-            _parentScrollRectVelocityY = 0f;
-        else
-            _parentScrollRectVelocityY = deltaY / Time.deltaTime;
-    }
-
-    private void ApplyVerticalInertiaToParentScrollRect()
-    {
-        _parentScrollRectVelocityY = Mathf.Lerp(_parentScrollRectVelocityY, 0f, Time.deltaTime * 7.5f);
+        return _projectButtonsCarouselController.IsDraggingCarousel();
     }
 }

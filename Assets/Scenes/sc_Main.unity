@@ -714,6 +714,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 672889511}
     m_Modifications:
+    - target: {fileID: 34956354554614282, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 34956354554614282, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 34956354554614282, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 34956354554614282, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 34956354554614282, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 572880591451219831, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
       propertyPath: m_Name
       value: PublishedGames
@@ -769,7 +789,7 @@ PrefabInstance:
     - target: {fileID: 2014126863710451812, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
       propertyPath: _testText
       value: 
-      objectReference: {fileID: 255319157}
+      objectReference: {fileID: 0}
     - target: {fileID: 2014126863710451812, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
       propertyPath: _scrollRect
       value: 
@@ -1196,17 +1216,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9162422535891353451, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
   m_PrefabInstance: {fileID: 255319154}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &255319157 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6681851085754320460, guid: 83150182e8cc62245965d7113c3b3c78, type: 3}
-  m_PrefabInstance: {fileID: 255319154}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &268687881
 GameObject:
   m_ObjectHideFlags: 0
@@ -2662,7 +2671,7 @@ MonoBehaviour:
   m_Vertical: 1
   m_MovementType: 2
   m_Elasticity: 0.1
-  m_Inertia: 1
+  m_Inertia: 0
   m_DecelerationRate: 0.135
   m_ScrollSensitivity: 0
   m_Viewport: {fileID: 902583769}
