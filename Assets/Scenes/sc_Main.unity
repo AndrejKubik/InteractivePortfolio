@@ -2746,7 +2746,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9579990323c0043be6eb0ae636e24e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllProjectsMenu
-  _scrollSensitivity: 30
+  _scrollSensitivity: 100
 --- !u!114 &990974721
 MonoBehaviour:
   m_ObjectHideFlags: 0
