@@ -52,10 +52,6 @@ public class AllProjectsMenu : SnekMonoBehaviour
             category.Initialize(new PortfolioCategory.Data(_pointerInputDispatcher, MoveScrollViewVertically));
     }
 
-    private void OnScrollViewDragUpdate(float dragDelta)
-    {
-    }
-
     protected override void OnDispose()
     {
         _pointerInputDispatcher.OnDragBegin -= OnScrollViewDragBegin;

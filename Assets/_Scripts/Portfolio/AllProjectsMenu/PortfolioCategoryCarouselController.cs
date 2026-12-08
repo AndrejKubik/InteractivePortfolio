@@ -4,7 +4,7 @@ using Snek.SingletonManager;
 using Snek.Utilities;
 using UnityEngine;
 
-using OnVerticalDragEvent = Snek.EndlessCarousel.SnekEndlessCarousel.OnVerticalDragEvent;
+using OnDragUpdateEvent = Snek.EndlessCarousel.SnekEndlessCarousel.OnDragUpdateEvent;
 
 [RequireComponent(typeof(SnekEndlessCarousel))]
 [UseSnekInspector]
@@ -13,10 +13,10 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
     public readonly struct Data
     {
         public readonly List<PortfolioProjectData> Projects;
-        public readonly OnVerticalDragEvent OnVerticalDrag;
+        public readonly OnDragUpdateEvent OnVerticalDrag;
         public readonly PortfolioProjectButton ButtonPrefab;
 
-        public Data(List<PortfolioProjectData> projects, OnVerticalDragEvent onVerticalDrag, PortfolioProjectButton buttonPrefab)
+        public Data(List<PortfolioProjectData> projects, OnDragUpdateEvent onVerticalDrag, PortfolioProjectButton buttonPrefab)
         {
             Projects = projects;
             OnVerticalDrag = onVerticalDrag;
@@ -29,7 +29,7 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
     private PortfolioCategoryCarousel _projectButtonsCarousel;
 
     private List<PortfolioProjectData> _projects = new();
-    private OnVerticalDragEvent _onVerticalDrag;
+    private OnDragUpdateEvent _onVerticalDrag;
     private PortfolioProjectButton _buttonPrefab;
 
     private float _elementWidth = 0f;
@@ -92,6 +92,6 @@ public class PortfolioCategoryCarouselController : SnekMonoBehaviour, ISnekIniti
 
     public bool IsDraggingCarousel()
     {
-        return _projectButtonsCarousel.IsDragging;
+        return _projectButtonsCarousel.IsDragging();
     }
 }

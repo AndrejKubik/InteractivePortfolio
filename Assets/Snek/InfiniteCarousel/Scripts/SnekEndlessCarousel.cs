@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Snek.GameUI;
 using Snek.Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,9 +9,11 @@ namespace Snek.EndlessCarousel
 {
     [UseSnekInspector]
     [RequireComponent(typeof(RectTransform))]
-    public class SnekEndlessCarousel : SnekMonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    [RequireComponent(typeof(SnekUIPointerInputDispatcher))]
+    public class SnekEndlessCarousel : SnekMonoBehaviour
     {
         protected RectTransform _rectTransform;
+        protected SnekUIPointerInputDispatcher _pointerInputDispatcher;
 
         public SnekEndlessCarouselElementContainer ElementContainer;
         public float ElementWidth = 200f;
@@ -18,31 +22,16 @@ namespace Snek.EndlessCarousel
 
         private List<ISnekEndlessCarouselElement> _elements;
 
-        public bool IsDragging { get; private set; }
-
-        private Vector2 _currentPointerPosition;
-        private Vector2 _lastPointerPosition;
         private float _velocityX = 0f;
-        private float _velocityY = 0f;
 
-        private enum DragInputType
-        {
-            None,
-            Horizontal,
-            Vertical
-        }
-
-        private DragInputType _currentDragType = DragInputType.None;
-
-        public delegate void OnHorizontalDragEvent(float deltaX);
-        public delegate void OnVerticalDragEvent(float deltaY);
-
-        public event OnHorizontalDragEvent OnHorizontalDrag;
-        public event OnVerticalDragEvent OnVerticalDrag;
+        public delegate void OnDragUpdateEvent(float dragDelta);
+        public event OnDragUpdateEvent OnHorizontalDrag;
+        public event OnDragUpdateEvent OnVerticalDrag;
 
         protected override void OnInitialize()
         {
             GetEssentialComponent(out _rectTransform);
+            GetEssentialComponent(out _pointerInputDispatcher);
         }
 
         protected override void Validate()
@@ -55,87 +44,55 @@ namespace Snek.EndlessCarousel
             FindAllElements();
 
             ElementContainer.Initialize(new SnekEndlessCarouselElementContainer.Data(
-                IsScrollingAllowed(),
+                IsScrollingRequired(),
                 ElementWidth,
                 ElementHeight));
+
+            _pointerInputDispatcher.OnDragBegin += OnDragBegin;
+            _pointerInputDispatcher.OnHorizontalDragUpdate += OnHorizontalDragUpdate;
+            _pointerInputDispatcher.OnVerticalDragUpdate += OnVerticalDragUpdate;
+        }
+
+        protected override void OnDispose()
+        {
+            _pointerInputDispatcher.OnDragBegin -= OnDragBegin;
+            _pointerInputDispatcher.OnHorizontalDragUpdate -= OnHorizontalDragUpdate;
+            _pointerInputDispatcher.OnVerticalDragUpdate -= OnVerticalDragUpdate;
+        }
+
+        private void OnDragBegin(PointerEventData data)
+        {
+            _velocityX = 0f;
+        }
+
+        private void OnHorizontalDragUpdate(float dragDelta)
+        {
+            OnHorizontalDrag?.Invoke(dragDelta);
+
+            if (!IsScrollingAllowed())
+                return;
+
+            MoveElementsHorizontally(dragDelta);
+            ApplyDragVelocity(new Vector2(dragDelta, 0f));
+        }
+
+        private void OnVerticalDragUpdate(float dragDelta)
+        {
+            OnVerticalDrag?.Invoke(dragDelta);
         }
 
         protected override void OnUpdate()
         {
-            if (!IsDragging)
-            {
-                ApplyInertiaVelocity();
-                MoveElementsHorizontally(_velocityX * Time.deltaTime);
-
-                _currentDragType = DragInputType.None;
-
+            if (_pointerInputDispatcher.IsDragging || !IsScrollingAllowed())
                 return;
-            }
 
-            Vector2 dragDelta = _currentPointerPosition - _lastPointerPosition;
-
-            float deltaX = dragDelta.x;
-            float deltaY = dragDelta.y;
-
-            switch (_currentDragType)
-            {
-                default:
-                case DragInputType.None:
-
-                    float dragDistanceX = Mathf.Abs(deltaX);
-                    float dragDistanceY = Mathf.Abs(deltaY);
-
-                    if (dragDistanceX > 0f && dragDistanceX > dragDistanceY)
-                        _currentDragType = DragInputType.Horizontal;
-                    else if (dragDistanceY > 0f && dragDistanceY > dragDistanceX)
-                        _currentDragType = DragInputType.Vertical;
-
-                    break;
-
-                case DragInputType.Horizontal:
-
-                    if (!Mathf.Approximately(deltaX, 0f) && !IsEmpty() && IsScrollingAllowed())
-                    {
-                        MoveElementsHorizontally(deltaX);
-
-                        OnHorizontalDrag?.Invoke(deltaX);
-
-                        ApplyDragVelocity(new Vector2(deltaX, 0f));
-                    }
-
-                    break;
-
-                case DragInputType.Vertical:
-
-                    if (!Mathf.Approximately(deltaY, 0f))
-                    {
-                        OnVerticalDrag?.Invoke(deltaY);
-
-                        ApplyDragVelocity(new Vector2(0f, deltaY));
-                    }
-
-                    break;
-            }
-
-            _lastPointerPosition = _currentPointerPosition;
+            ApplyInertiaToVelocity();
+            MoveElementsHorizontally(_velocityX * Time.deltaTime);
         }
 
-        public void OnBeginDrag(PointerEventData eventData)
+        public bool IsDragging()
         {
-            IsDragging = true;
-
-            _lastPointerPosition = eventData.position;
-            _currentPointerPosition = eventData.position;
-        }
-
-        public void OnDrag(PointerEventData eventData)
-        {
-            _currentPointerPosition = eventData.position;
-        }
-
-        public void OnEndDrag(PointerEventData eventData)
-        {
-            IsDragging = false;
+            return _pointerInputDispatcher.IsDragging;
         }
 
         private void FindAllElements()
@@ -152,6 +109,11 @@ namespace Snek.EndlessCarousel
 
         public bool IsScrollingAllowed()
         {
+            return !IsEmpty() && IsScrollingRequired();
+        }
+
+        public bool IsScrollingRequired()
+        {
             float totalRequiredElementWidth = _elements.Count * ElementWidth;
             float totalRequiredElementSpacing = (_elements.Count - 1) * ElementSpacing; //spacing is only in-between elements, so its not needed after the last element
             float totalPadding = ElementSpacing * 2f;
@@ -164,13 +126,11 @@ namespace Snek.EndlessCarousel
         private void ApplyDragVelocity(Vector2 dragDelta)
         {
             _velocityX = dragDelta.x / Time.deltaTime;
-            _velocityY = dragDelta.y / Time.deltaTime;
         }
 
-        private void ApplyInertiaVelocity()
+        private void ApplyInertiaToVelocity()
         {
             _velocityX = Mathf.Lerp(_velocityX, 0f, Time.deltaTime * 7.5f);
-            _velocityY = Mathf.Lerp(_velocityY, 0f, Time.deltaTime * 7.5f);
         }
 
         private void MoveElementsHorizontally(float positionOffset)
