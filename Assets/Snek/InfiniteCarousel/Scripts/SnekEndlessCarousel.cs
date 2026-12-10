@@ -88,8 +88,6 @@ namespace Snek.EndlessCarousel
         {
             if (IsUsingInertia && !_pointerInputDispatcher.IsDragging && IsScrollingAllowed())
                 MoveElementsByInertia();
-            else
-                _inertiaVelocity = 0f;
         }
 
         private void MoveElementsByInertia()
