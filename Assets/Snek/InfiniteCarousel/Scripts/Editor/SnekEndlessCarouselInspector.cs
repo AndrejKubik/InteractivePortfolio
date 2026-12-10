@@ -20,11 +20,15 @@ namespace SnekEditor.EndlessCarousel
         private SerializedProperty sp_ElementWidth;
         private SerializedProperty sp_ElementHeight;
         private SerializedProperty sp_ElementSpacing;
+        private SerializedProperty sp_IsUsingInertia;
+        private SerializedProperty sp_InertiaStopSpeed;
 
-        private SnekObjectField<SnekEndlessCarouselElementContainer> _elementContainerField;
-        private SnekInputField _elementWidthField;
-        private SnekInputField _elementHeightField;
-        private SnekInputField _elementSpacingField;
+        private SnekObjectField<SnekEndlessCarouselElementContainer> field_elementContainer;
+        private SnekInputField field_elementWidth;
+        private SnekInputField field_elementHeight;
+        private SnekInputField field_elementSpacing;
+        private SnekBoolField field_IsUsingIntertia;
+        private SnekInputField field_InertiaStopSpeed;
 
         private Action _onPropertiesChanged;
 
@@ -36,11 +40,15 @@ namespace SnekEditor.EndlessCarousel
             sp_ElementWidth = GetProperty(nameof(_endlessCarousel.ElementWidth));
             sp_ElementHeight = GetProperty(nameof(_endlessCarousel.ElementHeight));
             sp_ElementSpacing = GetProperty(nameof(_endlessCarousel.ElementSpacing));
+            sp_IsUsingInertia = GetProperty(nameof(_endlessCarousel.IsUsingInertia));
+            sp_InertiaStopSpeed = GetProperty(nameof(_endlessCarousel.InertiaStopSpeed));
 
-            _elementContainerField = new SnekObjectField<SnekEndlessCarouselElementContainer>(sp_ElementContainer, "Element Container", true);
-            _elementWidthField = new SnekInputField(sp_ElementWidth, "Width", false, 0f);
-            _elementHeightField = new SnekInputField(sp_ElementHeight, "Height", false, 0f);
-            _elementSpacingField = new SnekInputField(sp_ElementSpacing, "Spacing", false, 0f);
+            field_elementContainer = new SnekObjectField<SnekEndlessCarouselElementContainer>(sp_ElementContainer, "Element Container", true);
+            field_elementWidth = new SnekInputField(sp_ElementWidth, "Width", false, 0f);
+            field_elementHeight = new SnekInputField(sp_ElementHeight, "Height", false, 0f);
+            field_elementSpacing = new SnekInputField(sp_ElementSpacing, "Spacing", false, 0f);
+            field_IsUsingIntertia = new SnekBoolField(sp_IsUsingInertia, "Use Inertia");
+            field_InertiaStopSpeed = new SnekInputField(sp_InertiaStopSpeed, "Inertia Stop Speed", false, 0f);
 
             Undo.undoRedoPerformed += TrySyncAllData;
 
@@ -70,6 +78,10 @@ namespace SnekEditor.EndlessCarousel
 
             using (new EditorGUI.DisabledScope(Application.isPlaying))
                 DrawLayoutSettings();
+
+            GUILayout.Space(10f);
+
+            DrawInertiaSettings();
         }
 
         private void DrawLayoutSettings()
@@ -85,6 +97,19 @@ namespace SnekEditor.EndlessCarousel
             }
         }
 
+        private void DrawInertiaSettings()
+        {
+            using (new SnekGUIHorizontalScope(SnekGUIScopeAnchor.Center))
+            {
+                field_IsUsingIntertia.Draw();
+
+                GUILayout.Space(10f);
+
+                if (sp_IsUsingInertia.boolValue == true)
+                    field_InertiaStopSpeed.DrawHorizontal();
+            }
+        }
+
         protected override void OnPropertiesChange()
         {
             _onPropertiesChanged?.Invoke();
@@ -95,7 +120,7 @@ namespace SnekEditor.EndlessCarousel
         {
             using (var propertyScope = new SnekPropertyFieldScope(sp_ElementContainer))
             {
-                _elementContainerField.DrawHorizontal();
+                field_elementContainer.DrawHorizontal();
 
                 if (propertyScope.IsValueChanged())
                     _onPropertiesChanged += InitializeDependencies;
@@ -106,7 +131,7 @@ namespace SnekEditor.EndlessCarousel
         {
             using (var propertyScope = new SnekPropertyFieldScope(sp_ElementWidth))
             {
-                _elementWidthField.DrawVertical();
+                field_elementWidth.DrawVertical();
 
                 if (propertyScope.IsValueChanged())
                     _onPropertiesChanged += SyncCellSize;
@@ -117,7 +142,7 @@ namespace SnekEditor.EndlessCarousel
         {
             using (var propertyScope = new SnekPropertyFieldScope(sp_ElementHeight))
             {
-                _elementHeightField.DrawVertical();
+                field_elementHeight.DrawVertical();
 
                 if (propertyScope.IsValueChanged())
                     _onPropertiesChanged += SyncCellSize;
@@ -128,7 +153,7 @@ namespace SnekEditor.EndlessCarousel
         {
             using (var propertyScope = new SnekPropertyFieldScope(sp_ElementSpacing))
             {
-                _elementSpacingField.DrawVertical();
+                field_elementSpacing.DrawVertical();
 
                 if (propertyScope.IsValueChanged())
                     _onPropertiesChanged += SyncElementSpacingAndPadding;

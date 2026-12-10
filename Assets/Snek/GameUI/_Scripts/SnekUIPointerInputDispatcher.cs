@@ -2,16 +2,27 @@ using System;
 using Snek.Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Snek.GameUI
 {
     [UseSnekInspector]
     [RequireComponent(typeof(RectTransform))]
-    public partial class SnekUIPointerInputDispatcher : SnekMonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    public class SnekUIPointerInputDispatcher : SnekMonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         public bool IsDragging { get; private set; }
 
+        private Canvas _rootCanvas;
+        private CanvasScaler _rootCanvasScaler;
+
         private DragInputType _currentDragType = DragInputType.None;
+
+        private enum DragInputType
+        {
+            None,
+            Horizontal,
+            Vertical
+        }
 
         private Vector2 _currentPointerPosition;
         private Vector2 _lastPointerPosition;
@@ -26,6 +37,37 @@ namespace Snek.GameUI
         public event OnPerAxisDragUpdateEvent OnVerticalDragUpdate;
 
         public event Action<PointerEventData> OnDragEnd;
+
+        protected override void OnInitialize()
+        {
+            GetEssentialComponent(out _rootCanvas, SnekGetComponentContext.Parents);
+            GetEssentialComponent(out _rootCanvasScaler, SnekGetComponentContext.Parents);
+        }
+
+        protected override void OnUpdate()
+        {
+            if (!IsDragging)
+            {
+                _currentDragType = DragInputType.None;
+
+                return;
+            }
+
+            Vector2 dragDelta = _currentPointerPosition - _lastPointerPosition;
+
+            if (_rootCanvasScaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+                dragDelta /= _rootCanvas.scaleFactor;
+
+            _lastPointerPosition = _currentPointerPosition;
+
+            if (dragDelta.sqrMagnitude <= 0f)
+                return;
+
+            OnDragUpdate?.Invoke(dragDelta);
+
+            if (OnVerticalDragUpdate != null || OnHorizontalDragUpdate != null)
+                HandlePerAxisDragInput(dragDelta);
+        }
 
         public void OnBeginDrag(PointerEventData eventData)
         {
@@ -47,28 +89,6 @@ namespace Snek.GameUI
             IsDragging = false;
 
             OnDragEnd?.Invoke(eventData);
-        }
-
-        protected override void OnUpdate()
-        {
-            if (!IsDragging)
-            {
-                _currentDragType = DragInputType.None;
-
-                return;
-            }
-
-            Vector2 dragDelta = _currentPointerPosition - _lastPointerPosition;
-
-            _lastPointerPosition = _currentPointerPosition;
-
-            if (dragDelta.sqrMagnitude <= 0f)
-                return;
-
-            OnDragUpdate?.Invoke(dragDelta);
-
-            if (OnVerticalDragUpdate != null || OnHorizontalDragUpdate != null)
-                HandlePerAxisDragInput(dragDelta);
         }
 
         private void HandlePerAxisDragInput(Vector2 dragDelta)

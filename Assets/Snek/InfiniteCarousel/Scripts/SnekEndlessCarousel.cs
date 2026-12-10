@@ -20,9 +20,12 @@ namespace Snek.EndlessCarousel
         public float ElementHeight = 200f;
         public int ElementSpacing = 10;
 
+        public bool IsUsingInertia = false;
+        public float InertiaStopSpeed = 5f;
+
         private List<ISnekEndlessCarouselElement> _elements;
 
-        private float _velocityX = 0f;
+        private float _inertiaVelocity = 0f;
 
         public delegate void OnDragUpdateEvent(float dragDelta);
         public event OnDragUpdateEvent OnHorizontalDrag;
@@ -62,7 +65,7 @@ namespace Snek.EndlessCarousel
 
         private void OnDragBegin(PointerEventData data)
         {
-            _velocityX = 0f;
+            _inertiaVelocity = 0f;
         }
 
         private void OnHorizontalDragUpdate(float dragDelta)
@@ -73,7 +76,7 @@ namespace Snek.EndlessCarousel
                 return;
 
             MoveElementsHorizontally(dragDelta);
-            ApplyDragVelocity(new Vector2(dragDelta, 0f));
+            ApplyDragToInertiaVelocity(new Vector2(dragDelta, 0f));
         }
 
         private void OnVerticalDragUpdate(float dragDelta)
@@ -83,11 +86,16 @@ namespace Snek.EndlessCarousel
 
         protected override void OnUpdate()
         {
-            if (_pointerInputDispatcher.IsDragging || !IsScrollingAllowed())
-                return;
+            if (IsUsingInertia && !_pointerInputDispatcher.IsDragging && IsScrollingAllowed())
+                MoveElementsByInertia();
+            else
+                _inertiaVelocity = 0f;
+        }
 
-            ApplyInertiaToVelocity();
-            MoveElementsHorizontally(_velocityX * Time.deltaTime);
+        private void MoveElementsByInertia()
+        {
+            MoveElementsHorizontally(_inertiaVelocity * Time.deltaTime);
+            ReduceInertiaVelocity();
         }
 
         public bool IsDragging()
@@ -123,14 +131,14 @@ namespace Snek.EndlessCarousel
             return _rectTransform.rect.width - totalRequiredWidth < 0f;
         }
 
-        private void ApplyDragVelocity(Vector2 dragDelta)
+        private void ApplyDragToInertiaVelocity(Vector2 dragDelta)
         {
-            _velocityX = dragDelta.x / Time.deltaTime;
+            _inertiaVelocity = dragDelta.x / Time.deltaTime;
         }
 
-        private void ApplyInertiaToVelocity()
+        private void ReduceInertiaVelocity()
         {
-            _velocityX = Mathf.Lerp(_velocityX, 0f, Time.deltaTime * 7.5f);
+            _inertiaVelocity = Mathf.Lerp(_inertiaVelocity, 0f, Time.deltaTime * InertiaStopSpeed);
         }
 
         private void MoveElementsHorizontally(float positionOffset)
