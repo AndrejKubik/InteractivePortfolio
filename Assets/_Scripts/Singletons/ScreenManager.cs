@@ -2,6 +2,7 @@ using System;
 using Snek.SingletonManager;
 using Snek.Utilities;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [UseSnekInspector]
 public class ScreenManager : SnekMonoSingleton
@@ -41,5 +42,8 @@ public class ScreenManager : SnekMonoSingleton
             
             Canvas.ForceUpdateCanvases();
         }
+
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+            Debug.Log($"Screen size: {Screen.width} : {Screen.height}");
     }
 }
