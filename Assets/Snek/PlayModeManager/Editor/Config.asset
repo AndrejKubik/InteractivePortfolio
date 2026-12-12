@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Config
   m_EditorClassIdentifier: 
   _defaultScene: {fileID: 102900000, guid: 99c9720ab356a0642a771bea13969a05, type: 3}
-  _forceDefaultScene: 1
+  _forceDefaultScene: 0

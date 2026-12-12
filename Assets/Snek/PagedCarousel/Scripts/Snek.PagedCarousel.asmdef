@@ -1,0 +1,17 @@
+{
+    "name": "Snek.PagedCarousel",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2a76655708bb2a94cb41aea5341e7da4",
+        "GUID:aa90dec6dc4b5b241923ac69c87ee348"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
