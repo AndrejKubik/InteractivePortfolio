@@ -5,13 +5,6 @@ using UnityEngine;
 [RequireComponent(typeof(RectTransform))]
 public class SnekPagedCarouselTestPage : SnekMonoBehaviour, ISnekPagedCarouselPage
 {
-    private RectTransform _rectTransform;
-
-    protected override void OnInitialize()
-    {
-        GetEssentialComponent(out _rectTransform);
-    }
-
     public GameObject GetGameObject()
     {
         return gameObject;
@@ -19,6 +12,6 @@ public class SnekPagedCarouselTestPage : SnekMonoBehaviour, ISnekPagedCarouselPa
 
     public RectTransform GetRectTransform()
     {
-        return _rectTransform;
+        return transform as RectTransform;
     }
 }
