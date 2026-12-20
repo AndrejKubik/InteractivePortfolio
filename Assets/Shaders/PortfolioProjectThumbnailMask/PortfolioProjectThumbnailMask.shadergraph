@@ -10,9 +10,6 @@
             "m_Id": "1d7e4d5103dd4f2fa0a3dbf281e31c90"
         },
         {
-            "m_Id": "00ff29ede8b8440ba207b73430853778"
-        },
-        {
             "m_Id": "6861c1f8f6da4cb0a2e777f87c91a6c6"
         },
         {
@@ -250,50 +247,6 @@
         {
             "m_Id": "56547364f4e947f3a78b7022ea3e5b9a"
         }
-    ]
-}
-
-{
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "00ff29ede8b8440ba207b73430853778",
-    "m_Guid": {
-        "m_GuidSerialized": "42e806f2-c879-44ea-a8fe-5382c95da209"
-    },
-    "promotedFromAssetID": "",
-    "promotedFromCategoryName": "",
-    "promotedOrdering": -1,
-    "m_Name": "MaskScale_1",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "MaskScale_1",
-    "m_DefaultReferenceName": "_MaskScale_1",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": 1.0,
-    "m_FloatType": 0,
-    "m_LiteralFloatMode": false,
-    "m_RangeValues": {
-        "x": 0.0,
-        "y": 1.0
-    },
-    "m_SliderType": 0,
-    "m_SliderPower": 3.0,
-    "m_EnumType": 0,
-    "m_CSharpEnumString": "",
-    "m_EnumNames": [
-        "Default"
-    ],
-    "m_EnumValues": [
-        0
     ]
 }
 
@@ -1213,9 +1166,6 @@
         },
         {
             "m_Id": "1d7e4d5103dd4f2fa0a3dbf281e31c90"
-        },
-        {
-            "m_Id": "00ff29ede8b8440ba207b73430853778"
         },
         {
             "m_Id": "6861c1f8f6da4cb0a2e777f87c91a6c6"
