@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using DG.Tweening;
 using Snek.GameUI;
 using Snek.Utilities;
@@ -18,7 +16,7 @@ public class SnekPagedCarousel : SnekMonoBehaviour
     [SerializeField, Min(0f)] private float _slideDuration = 1f;
     [SerializeField] private AnimationCurve _slideCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
 
-    private ISnekPagedCarouselPage[] _pages = null;
+    private SnekPagedCarouselPage[] _pages = null;
     private int _currentPageIndex = 0;
     private Sequence _activeSlidingTween = null;
 
@@ -30,12 +28,12 @@ public class SnekPagedCarousel : SnekMonoBehaviour
 
     protected override void OnInitialize()
     {
-        _pages = GetComponentsInChildren<ISnekPagedCarouselPage>(true);
+        _pages = GetComponentsInChildren<SnekPagedCarouselPage>(true);
     }
 
     protected override void Validate()
     {
-        if (_pages == null || _pages.Length < 2)
+        if (_pages == null || _pages.Length < 1)
             FailValidation("No pages assigned.");
 
         ValidateEssentialComponent(_pagesContainer, nameof(_pagesContainer));
@@ -45,8 +43,16 @@ public class SnekPagedCarousel : SnekMonoBehaviour
 
     protected override void OnInitializationSuccess()
     {
-        _previousPageButton.SetExternalCallback(OnPreviousPageButtonClick);
-        _nextPageButton.SetExternalCallback(OnNextPageButtonClick);
+        if (_pages.Length > 1)
+        {
+            _previousPageButton.SetExternalCallback(OnPreviousPageButtonClick);
+            _nextPageButton.SetExternalCallback(OnNextPageButtonClick);
+        }
+        else
+        {
+            _previousPageButton.gameObject.SetActive(false);
+            _nextPageButton.gameObject.SetActive(false);
+        }
 
         EnforceCorrectPageSize();
         ShowPage(0);
@@ -54,9 +60,9 @@ public class SnekPagedCarousel : SnekMonoBehaviour
 
     private void EnforceCorrectPageSize()
     {
-        foreach (ISnekPagedCarouselPage page in _pages)
+        foreach (SnekPagedCarouselPage page in _pages)
         {
-            RectTransform pageTransform = page.GetRectTransform();
+            RectTransform pageTransform = page.transform as RectTransform;
 
             pageTransform.ResetPivotAndAnchor();
             pageTransform.SetRectWidth(_pagesContainer.rect.width);
@@ -113,10 +119,10 @@ public class SnekPagedCarousel : SnekMonoBehaviour
             return;
         }
 
-        _pages[targetPageIndex].GetGameObject().SetActive(true);
+        _pages[targetPageIndex].gameObject.SetActive(true);
 
         if (targetPageIndex != _currentPageIndex) //this prevents the initial page from being disabled after being shown
-            _pages[_currentPageIndex].GetGameObject().SetActive(false);
+            _pages[_currentPageIndex].gameObject.SetActive(false);
 
         _currentPageIndex = targetPageIndex;
     }
@@ -130,16 +136,13 @@ public class SnekPagedCarousel : SnekMonoBehaviour
             return;
         }
 
-        ISnekPagedCarouselPage currentPage = _pages[_currentPageIndex];
-        ISnekPagedCarouselPage targetPage = _pages[targetPageIndex];
+        SnekPagedCarouselPage currentPage = _pages[_currentPageIndex];
+        SnekPagedCarouselPage targetPage = _pages[targetPageIndex];
 
-        RectTransform currentPageTransform = currentPage.GetRectTransform();
-        GameObject currentPageObject = currentPage.GetGameObject();
+        RectTransform currentPageTransform = currentPage.transform as RectTransform;
         Vector2 currentPageTargetPosition = Vector2.zero;
-        
-        RectTransform targetPageTransform = targetPage.GetRectTransform();
-        GameObject targetPageObject = targetPage.GetGameObject();
 
+        RectTransform targetPageTransform = targetPage.transform as RectTransform;
 
         if (direction == SlideOrigin.Left)
         {
@@ -152,7 +155,7 @@ public class SnekPagedCarousel : SnekMonoBehaviour
             currentPageTargetPosition = GetLeftEndPosition();
         }
 
-        targetPageObject.SetActive(true);
+        targetPage.gameObject.SetActive(true);
 
         _activeSlidingTween = DOTween.Sequence()
             .Append(targetPageTransform.DOSnekAnchoredPosition(Vector2.zero, _slideDuration, _slideCurve))
@@ -162,7 +165,7 @@ public class SnekPagedCarousel : SnekMonoBehaviour
 
         void onSlideFinish()
         {
-            currentPageObject.SetActive(false);
+            currentPage.gameObject.SetActive(false);
 
             _currentPageIndex = targetPageIndex;
             _activeSlidingTween = null;

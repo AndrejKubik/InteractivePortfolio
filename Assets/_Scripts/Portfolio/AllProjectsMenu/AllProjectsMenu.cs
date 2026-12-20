@@ -15,9 +15,12 @@ public class AllProjectsMenu : SnekMonoBehaviour
     private SnekUIPointerInputDispatcher _pointerInputDispatcher;
     private SnekUIMouseScrollInputDispatcher _mouseScrollInputDispatcher;
 
-    private PortfolioCategory[] _portfolioCategories = null;
+    [SerializeField] private VerticalLayoutGroup _verticalLayoutGroup;
 
+    [Space(10f)]
     [SerializeField] private float _scrollSensitivity = 10f;
+
+    private PortfolioCategory[] _portfolioCategories = null;
 
     private float _scrollRectVelocityY = 0f;
 
@@ -32,24 +35,28 @@ public class AllProjectsMenu : SnekMonoBehaviour
         GetEssentialComponent(out _pointerInputDispatcher);
         GetEssentialComponent(out _mouseScrollInputDispatcher);
 
-        _portfolioCategories = GetComponentsInChildren<PortfolioCategory>(true);
+        _portfolioCategories = GetComponentsInChildren<PortfolioCategory>();
     }
 
     protected override void Validate()
     {
+        ValidateEssentialComponent(_verticalLayoutGroup, nameof(_verticalLayoutGroup));
+
         if (_portfolioCategories == null || _portfolioCategories.Length < 1)
             FailValidation("No portfolio categories found.");
     }
 
     protected override void OnInitializationSuccess()
     {
+        LayoutRebuilder.ForceRebuildLayoutImmediate(_verticalLayoutGroup.transform as RectTransform); //prevents wrong layout calculations for project category pages
+
         _mouseScrollInputDispatcher.Initialize(new SnekUIMouseScrollInputDispatcher.Data(OnMouseScroll));
+
+        foreach (PortfolioCategory category in _portfolioCategories)
+            category.Initialize(new PortfolioCategory.Data(MoveScrollViewVertically));
 
         _pointerInputDispatcher.OnDragBegin += OnScrollViewDragBegin;
         _pointerInputDispatcher.OnVerticalDragUpdate += MoveScrollViewVertically;
-
-        foreach (PortfolioCategory category in _portfolioCategories)
-            category.Initialize(new PortfolioCategory.Data(_pointerInputDispatcher, MoveScrollViewVertically));
     }
 
     protected override void OnDispose()
@@ -60,25 +67,25 @@ public class AllProjectsMenu : SnekMonoBehaviour
 
     protected override void OnUpdate()
     {
-        if (IsDraggingAnyCategoryCarousel() || _pointerInputDispatcher.IsDragging)
+        if (_pointerInputDispatcher.IsDragging || IsDraggingAnyCategory())
             return;
 
         ApplyVerticalInertiaToScrollRectVelocity();
         MoveScrollViewVertically(_scrollRectVelocityY * Time.deltaTime);
     }
 
-    private void OnScrollViewDragBegin(PointerEventData data)
-    {
-        _scrollRectVelocityY = 0f;
-    }
-
-    private bool IsDraggingAnyCategoryCarousel()
+    private bool IsDraggingAnyCategory()
     {
         foreach (PortfolioCategory category in _portfolioCategories)
-            if (category.IsDraggingCarousel())
+            if (category.IsDragging())
                 return true;
 
         return false;
+    }
+
+    private void OnScrollViewDragBegin(PointerEventData data)
+    {
+        _scrollRectVelocityY = 0f;
     }
 
     private void MoveScrollViewVertically(float deltaY)

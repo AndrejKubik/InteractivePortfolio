@@ -3,15 +3,7 @@ using UnityEngine;
 
 [UseSnekInspector]
 [RequireComponent(typeof(RectTransform))]
-public class SnekPagedCarouselTestPage : SnekMonoBehaviour, ISnekPagedCarouselPage
+public class SnekPagedCarouselTestPage : SnekPagedCarouselPage
 {
-    public GameObject GetGameObject()
-    {
-        return gameObject;
-    }
-
-    public RectTransform GetRectTransform()
-    {
-        return transform as RectTransform;
-    }
+    
 }
