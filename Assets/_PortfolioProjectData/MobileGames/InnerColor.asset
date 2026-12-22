@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortfolioProjectData
   ProjectName: Inner Color
   Thumbnail: {fileID: -517579302, guid: 131b11d8ecb072243b4df4b8134f261a, type: 3}
+  SmallButtonThumbnailTextureOffset: {x: 0, y: -0.09}
   DevelopmentState: 1
   StorePageLinks:
   - Store: 0

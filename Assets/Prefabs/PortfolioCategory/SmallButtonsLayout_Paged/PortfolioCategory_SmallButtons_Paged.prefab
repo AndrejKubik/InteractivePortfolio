@@ -285,8 +285,8 @@ MonoBehaviour:
   _categoryTitle: {fileID: 6476602539522117961}
   _pagesContainer: {fileID: 5352827740251005695}
   _categoryPagePrefab: {fileID: 2415707173521973805, guid: b9872a6b25359fe44aca0452e0868f4b, type: 3}
-  _projectButtonPrefab: {fileID: -918560943884779937, guid: 1957cc0873b79af40b0cb1b9e45b1be6, type: 3}
-  _projectButtonFillerPrefab: {fileID: 1429905955791028725, guid: f5733b419984f1d4c8978b06ad48d241, type: 3}
+  _projectButtonPrefab: {fileID: -918560943884779937, guid: 10d9646a50cc85d45929b0c49a6d53e9, type: 3}
+  _projectButtonFillerPrefab: {fileID: 8206856482197562814, guid: 09d85f425d534ce48bd76df84d3844a6, type: 3}
   _projects: []
 --- !u!114 &1288742549958630817
 MonoBehaviour:

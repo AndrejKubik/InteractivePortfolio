@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: mat_PortfolioButtonThumbnail_TransparentMask
+  m_Name: mat_ProjectThumbnail_ProjectButton_Small
   m_Shader: {fileID: -6465566751694194690, guid: dcad66949bb3a60458dcb00c78d0d653, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -32,7 +32,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskTexture:
-        m_Texture: {fileID: 2800000, guid: cd18a03884984cf468e332e49912f0f2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4112f7742baf02448a62df6fe706eedc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleMaskedTexture2D_057d0c787de641928cd1941576f0f971_MaskTexture_1862077318_Texture2D:
@@ -55,7 +55,8 @@ Material:
     m_Floats:
     - _ColorMask: 15
     - _InvertAlpha: 0
-    - _MaskScale: 1.4
+    - _MainTextureScale: 1.05
+    - _MaskScale: 1
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -66,5 +67,7 @@ Material:
     - _UseBlackForTransparency: 0
     m_Colors:
     - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
+    - _MainTextureOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _MaskScale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

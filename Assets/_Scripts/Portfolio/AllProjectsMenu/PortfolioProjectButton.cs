@@ -28,7 +28,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
     }
 
     [SerializeField] private TextMeshProUGUI _projectName;
-    [SerializeField] private Image _contentImage;
+    [SerializeField] private Image _thumbnail;
     [SerializeField] private PortfolioProjectDevelopmentStateTag _developmentStateTag;
     [SerializeField] private GameObject _loadingOverlay;
 
@@ -38,6 +38,9 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
     private EventManager _eventManager;
     private PortfolioProjectTagController _tagController;
     private PortfolioProject _project;
+    private Material _thumbnailMaterial;
+
+    private const string ThumbnailTextureOffsetKeyword = "_MainTextureOffset";
 
     public void PrepareInitializationData(Data data)
     {
@@ -60,7 +63,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
             FailValidation("Project data contains invalid values.");
 
         ValidateEssentialComponent(_projectName, nameof(_projectName));
-        ValidateEssentialComponent(_contentImage, nameof(_contentImage));
+        ValidateEssentialComponent(_thumbnail, nameof(_thumbnail));
         ValidateEssentialComponent(_developmentStateTag, nameof(_developmentStateTag));
         ValidateEssentialComponent(_loadingOverlay, nameof(_loadingOverlay));
 
@@ -72,7 +75,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
 
     protected override void OnInitializationSuccess()
     {
-        _contentImage.sprite = _project.GetThumbnail();
+        UpdateThumbnail();
 
         _projectName.SetText(_project.GetProjectName());
 
@@ -81,6 +84,19 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
         _developmentStateTag.SetDevelopmentState(_project.GetDevelopmentState());
 
         base.OnInitializationSuccess();
+    }
+
+    private void UpdateThumbnail()
+    {
+        _thumbnail.sprite = _project.GetThumbnail();
+
+        if (_buttonType != ButtonType.SmallButton)
+            return;
+
+        _thumbnailMaterial = new Material(_thumbnail.material);
+        _thumbnailMaterial.SetVector(ThumbnailTextureOffsetKeyword, _project.GetSmallButtonThumbnailTextureOffset());
+        
+        _thumbnail.material = _thumbnailMaterial;
     }
 
     protected override void OnDispose()

@@ -9,6 +9,7 @@ public class PortfolioProject
 
     private readonly string _projectName = string.Empty;
     private readonly Sprite _thumbnail;
+    private readonly Vector2 _smallButtonThumbnailTextureOffset = Vector2.zero;
     private readonly PortfolioProjectDevelopmentState _developmentState = PortfolioProjectDevelopmentState.Prototype;
     private readonly List<PortfolioProjectStorePageLink> _storePageLinks = new();
     private readonly List<string> _smallButtonTags = new();
@@ -34,6 +35,7 @@ public class PortfolioProject
         _shortDescription = data.ShortDescription;
         _description = data.Description;
         _developmentHighlights = data.DevelopmentHighlights;
+        _smallButtonThumbnailTextureOffset = data.SmallButtonThumbnailTextureOffset;
     }
 
     public bool IsDataValid()
@@ -99,6 +101,11 @@ public class PortfolioProject
     public Sprite GetThumbnail()
     {
         return _thumbnail;
+    }
+
+    public Vector2 GetSmallButtonThumbnailTextureOffset()
+    {
+        return _smallButtonThumbnailTextureOffset;
     }
 
     public PortfolioProjectDevelopmentState GetDevelopmentState()

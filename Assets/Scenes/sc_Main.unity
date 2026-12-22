@@ -4408,6 +4408,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1033815830982294060, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
+      propertyPath: _projectButtonPrefab
+      value: 
+      objectReference: {fileID: -918560943884779937, guid: f03a259082772194b800af204f62b2a9, type: 3}
+    - target: {fileID: 1033815830982294060, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
       propertyPath: _projects.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -4422,7 +4426,7 @@ PrefabInstance:
     - target: {fileID: 1033815830982294060, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
       propertyPath: '_projects.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 3eceea70c7abc1649a798cad6f7501ce, type: 2}
+      objectReference: {fileID: 11400000, guid: dc56959f8e2be8f41a53ed9045cc9509, type: 2}
     - target: {fileID: 1033815830982294060, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
       propertyPath: '_projects.Array.data[3]'
       value: 
@@ -4459,6 +4463,10 @@ PrefabInstance:
       propertyPath: '_projects.Array.data[11]'
       value: 
       objectReference: {fileID: 11400000, guid: 47828bb682adc24499dba7ffc8dc2251, type: 2}
+    - target: {fileID: 1033815830982294060, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
+      propertyPath: _projectButtonFillerPrefab
+      value: 
+      objectReference: {fileID: 8206856482197562814, guid: bc03191c9e0fbd44aa13551dfa178fe3, type: 3}
     - target: {fileID: 1709412766216318259, guid: 66b7300dd1e3b284eb231a4c384c0cd7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

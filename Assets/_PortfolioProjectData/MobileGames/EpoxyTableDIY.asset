@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortfolioProjectData
   ProjectName: Epoxy Table DIY
   Thumbnail: {fileID: 21300000, guid: 1223ae8fce5a87b4099e3c8bc84a668e, type: 3}
+  SmallButtonThumbnailTextureOffset: {x: 0, y: -0.38}
   DevelopmentState: 0
   StorePageLinks: []
   SmallButtonTags:

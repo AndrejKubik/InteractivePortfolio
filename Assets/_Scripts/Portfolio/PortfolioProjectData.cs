@@ -10,6 +10,7 @@ public class PortfolioProjectData : SnekScriptableObject
 
     [Space(10f)]
     public Sprite Thumbnail;
+    public Vector2 SmallButtonThumbnailTextureOffset = Vector2.zero;
 
     [Space(10f)]
     public PortfolioProjectDevelopmentState DevelopmentState = PortfolioProjectDevelopmentState.Prototype;
