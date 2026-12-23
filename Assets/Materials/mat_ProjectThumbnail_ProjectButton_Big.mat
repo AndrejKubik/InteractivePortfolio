@@ -32,7 +32,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskTexture:
-        m_Texture: {fileID: 2800000, guid: a3ee4b44470af9d48a65e3e7435a3e5b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7abefc000d7feb848b6cf2754f808f32, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleMaskedTexture2D_057d0c787de641928cd1941576f0f971_MaskTexture_1862077318_Texture2D:
