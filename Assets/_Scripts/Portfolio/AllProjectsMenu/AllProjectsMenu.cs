@@ -5,19 +5,17 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(ScrollRect))]
-[RequireComponent(typeof(SnekUIPointerInputDispatcher))]
-[RequireComponent(typeof(SnekUIMouseScrollInputDispatcher))]
 [UseSnekInspector]
 public class AllProjectsMenu : SnekMonoBehaviour
 {
-    private ScrollRect _scrollRect;
-    private SnekUIPointerInputDispatcher _pointerInputDispatcher;
-    private SnekUIMouseScrollInputDispatcher _mouseScrollInputDispatcher;
-
+    [SerializeField] private ScrollRect _scrollRect;
     [SerializeField] private VerticalLayoutGroup _verticalLayoutGroup;
 
-    [Space(10f)]
+    [Space]
+    [SerializeField] private SnekUIPointerInputDispatcher _pointerInputDispatcher;
+    [SerializeField] private SnekUIMouseScrollInputDispatcher _mouseScrollInputDispatcher;
+
+    [Space]
     [SerializeField] private float _scrollSensitivity = 10f;
 
     private PortfolioCategory[] _portfolioCategories = null;
@@ -31,16 +29,16 @@ public class AllProjectsMenu : SnekMonoBehaviour
 
     protected override void OnInitialize()
     {
-        GetEssentialComponent(out _scrollRect);
-        GetEssentialComponent(out _pointerInputDispatcher);
-        GetEssentialComponent(out _mouseScrollInputDispatcher);
-
         _portfolioCategories = GetComponentsInChildren<PortfolioCategory>();
     }
 
     protected override void Validate()
     {
+        ValidateEssentialComponent(_scrollRect, nameof(_scrollRect));
         ValidateEssentialComponent(_verticalLayoutGroup, nameof(_verticalLayoutGroup));
+
+        ValidateEssentialComponent(_pointerInputDispatcher, nameof(_pointerInputDispatcher));
+        ValidateEssentialComponent(_mouseScrollInputDispatcher, nameof(_mouseScrollInputDispatcher));
 
         if (_portfolioCategories == null || _portfolioCategories.Length < 1)
             FailValidation("No portfolio categories found.");

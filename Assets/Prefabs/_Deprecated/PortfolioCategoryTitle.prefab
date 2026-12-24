@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2174062524560837414}
   - component: {fileID: 2548361755714963686}
   m_Layer: 5
-  m_Name: Title
+  m_Name: PortfolioCategoryTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: -1
   m_PreferredWidth: -1
-  m_PreferredHeight: 125
+  m_PreferredHeight: 100
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
