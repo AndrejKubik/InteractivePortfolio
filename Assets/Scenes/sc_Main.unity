@@ -1677,8 +1677,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Game Developer <color=#5DC8D1>Portfolio</color>
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1b22d3157a284f547a21a22d01fb9bbb, type: 2}
+  m_sharedMaterial: {fileID: 2666163326072641855, guid: 1b22d3157a284f547a21a22d01fb9bbb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1702,13 +1702,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 53.7
+  m_fontSize: 46.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -3135,8 +3135,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Unity I C# I Mobile Games I PC Games I Tools
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: da1b949fab1ebe64c9339e8e722501e3, type: 2}
+  m_sharedMaterial: {fileID: 5252082880666725942, guid: da1b949fab1ebe64c9339e8e722501e3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3160,13 +3160,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.85
+  m_fontSize: 23.05
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -3765,7 +3765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14448, g: 0.18816, b: 0.252, a: 1}
+  m_Color: {r: 0.067741945, g: 0.11612905, b: 0.15, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3884,7 +3884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2552326124824793205, guid: 8e01c0f0d14e5f04eaeec2194a89b95d, type: 3}
       propertyPath: _projects.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2552326124824793205, guid: 8e01c0f0d14e5f04eaeec2194a89b95d, type: 3}
       propertyPath: '_projects.Array.data[0]'
@@ -3897,7 +3897,7 @@ PrefabInstance:
     - target: {fileID: 2552326124824793205, guid: 8e01c0f0d14e5f04eaeec2194a89b95d, type: 3}
       propertyPath: '_projects.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: dc56959f8e2be8f41a53ed9045cc9509, type: 2}
+      objectReference: {fileID: 11400000, guid: bcbba04cbb5e4ff4099c1545aa7a3cf1, type: 2}
     - target: {fileID: 2552326124824793205, guid: 8e01c0f0d14e5f04eaeec2194a89b95d, type: 3}
       propertyPath: '_projects.Array.data[3]'
       value: 

@@ -306,8 +306,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Project Name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1b22d3157a284f547a21a22d01fb9bbb, type: 2}
+  m_sharedMaterial: {fileID: 2666163326072641855, guid: 1b22d3157a284f547a21a22d01fb9bbb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -337,7 +337,7 @@ MonoBehaviour:
   m_enableAutoSizing: 1
   m_fontSizeMin: 14
   m_fontSizeMax: 28
-  m_fontStyle: 1
+  m_fontStyle: 32
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -882,6 +882,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9085365400665619145}
     m_Modifications:
+    - target: {fileID: -3367565103847105529, guid: 2d7e9d8ee0ac8674d91bbe759270433c, type: 3}
+      propertyPath: _developmentStateTagDataCombinations.Array.data[0].Color.a
+      value: 0.2784314
+      objectReference: {fileID: 0}
+    - target: {fileID: -3367565103847105529, guid: 2d7e9d8ee0ac8674d91bbe759270433c, type: 3}
+      propertyPath: _developmentStateTagDataCombinations.Array.data[0].Color.b
+      value: 0.65882355
+      objectReference: {fileID: 0}
+    - target: {fileID: -3367565103847105529, guid: 2d7e9d8ee0ac8674d91bbe759270433c, type: 3}
+      propertyPath: _developmentStateTagDataCombinations.Array.data[0].Color.g
+      value: 0.5058824
+      objectReference: {fileID: 0}
+    - target: {fileID: -3367565103847105529, guid: 2d7e9d8ee0ac8674d91bbe759270433c, type: 3}
+      propertyPath: _developmentStateTagDataCombinations.Array.data[0].Color.r
+      value: 0.07058824
+      objectReference: {fileID: 0}
     - target: {fileID: 487880720181134927, guid: 2d7e9d8ee0ac8674d91bbe759270433c, type: 3}
       propertyPath: m_Name
       value: ProjectDevelopmentStateTag

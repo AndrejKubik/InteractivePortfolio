@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class PortfolioProjectButtonTag : SnekMonoBehaviour
 {
     [SerializeField] private Image _background;
+    [SerializeField] private Image _borders;
     [SerializeField] private TextMeshProUGUI _textMesh;
 
     private RectTransform _rectTransform;
@@ -23,6 +24,7 @@ public class PortfolioProjectButtonTag : SnekMonoBehaviour
     protected override void Validate()
     {
         ValidateEssentialComponent(_background, nameof(_background));
+        ValidateEssentialComponent(_borders, nameof(_borders));
         ValidateEssentialComponent(_textMesh, nameof(_textMesh));
     }
 
@@ -36,7 +38,8 @@ public class PortfolioProjectButtonTag : SnekMonoBehaviour
 
     public void SetColor(Color newColor)
     {
-        _background.color = newColor;
+        _background.color = _background.color.ChangeColorSameAlpha(newColor);
+        _borders.color = _borders.color.ChangeColorSameAlpha(newColor);
     }
 
     public void SetText(string text)

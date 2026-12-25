@@ -20,5 +20,12 @@ namespace Snek.Utilities
 
             return color;
         }
+
+        public static Color ChangeColorSameAlpha(this Color color, Color newColor)
+        {
+            newColor.a = color.a;
+
+            return newColor;
+        }
     }
 }
