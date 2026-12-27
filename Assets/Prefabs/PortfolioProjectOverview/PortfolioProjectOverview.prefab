@@ -1054,6 +1054,9 @@ GameObject:
   - component: {fileID: 693620706228492348}
   - component: {fileID: 8776589846541650826}
   - component: {fileID: 1451141943900812902}
+  - component: {fileID: 6020048859830535888}
+  - component: {fileID: 8611689114208350283}
+  - component: {fileID: 7452595489489890663}
   m_Layer: 5
   m_Name: Scroll View
   m_TagString: Untagged
@@ -1138,9 +1141,9 @@ MonoBehaviour:
   m_Vertical: 1
   m_MovementType: 2
   m_Elasticity: 0.1
-  m_Inertia: 1
+  m_Inertia: 0
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 0
   m_Viewport: {fileID: 4011006018216775644}
   m_HorizontalScrollbar: {fileID: 5409136876335510817}
   m_VerticalScrollbar: {fileID: 1242335839489892762}
@@ -1171,6 +1174,43 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6020048859830535888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7684502063959161717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ab96bd247fbb54499d7266f682d979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIPointerInputDispatcher
+--- !u!114 &8611689114208350283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7684502063959161717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 929b4789f3a621045ab90e954291a25f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIMouseScrollInputDispatcher
+--- !u!114 &7452595489489890663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7684502063959161717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d376101d2c0031840a5c4fe4d36a6cbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIVerticalScrollViewController
+  _scrollSensitivity: 80
 --- !u!1 &8600114570988088840
 GameObject:
   m_ObjectHideFlags: 0

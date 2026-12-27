@@ -2245,6 +2245,7 @@ GameObject:
   - component: {fileID: 990974716}
   - component: {fileID: 990974719}
   - component: {fileID: 990974721}
+  - component: {fileID: 990974722}
   m_Layer: 5
   m_Name: ScrollView
   m_TagString: Untagged
@@ -2366,6 +2367,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 929b4789f3a621045ab90e954291a25f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIMouseScrollInputDispatcher
+--- !u!114 &990974722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990974714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d376101d2c0031840a5c4fe4d36a6cbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snek.GameUI::Snek.GameUI.SnekUIVerticalScrollViewController
+  _scrollSensitivity: 80
 --- !u!1 &1040744202
 GameObject:
   m_ObjectHideFlags: 0
@@ -3938,11 +3952,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f9579990323c0043be6eb0ae636e24e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllProjectsMenu
-  _scrollRect: {fileID: 990974716}
+  _scrollViewController: {fileID: 990974722}
   _verticalLayoutGroup: {fileID: 672889513}
-  _pointerInputDispatcher: {fileID: 990974719}
-  _mouseScrollInputDispatcher: {fileID: 990974721}
-  _scrollSensitivity: 80
 --- !u!1001 &2137685264
 PrefabInstance:
   m_ObjectHideFlags: 0
