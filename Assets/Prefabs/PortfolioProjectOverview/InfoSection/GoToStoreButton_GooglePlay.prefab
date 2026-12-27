@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Google Play
       objectReference: {fileID: 0}
+    - target: {fileID: 1146646759204432872, guid: e322d1216af61e6418e263d8c69a50f7, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2666163326072641855, guid: 1b22d3157a284f547a21a22d01fb9bbb, type: 2}
     - target: {fileID: 3633495427958147719, guid: e322d1216af61e6418e263d8c69a50f7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

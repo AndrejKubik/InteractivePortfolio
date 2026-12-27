@@ -1,4 +1,3 @@
-using System;
 using DG.Tweening;
 using Snek.AudioManager;
 using Snek.SingletonManager;
@@ -19,8 +18,10 @@ public class PortfolioMenuController : SnekMonoBehaviour
     [Min(0f)]
     [SerializeField] private float _menuSlideDuration = 0.5f;
 
+    private const float HeaderLeftExcessWidth = 20f;
+
     private RectTransform _projectOverviewMenuTransform;
-    private float _backgroundWidth = 0f;
+    private float _outOfScreenPosition = 0f;
 
     protected override bool IsInitializedInStart()
     {
@@ -51,7 +52,7 @@ public class PortfolioMenuController : SnekMonoBehaviour
         _musicManager.StartPlaylist();
 
         _projectOverviewMenuTransform = _projectOverviewMenu.transform as RectTransform;
-        _backgroundWidth = _backgroundTransform.rect.width;
+        _outOfScreenPosition = _backgroundTransform.rect.width + HeaderLeftExcessWidth;
     }
 
     private void OnDestroy()
@@ -67,7 +68,7 @@ public class PortfolioMenuController : SnekMonoBehaviour
 
     private void ShowProjectOverviewMenu(PortfolioProject project)
     {
-        _projectOverviewMenuTransform.anchoredPosition = new Vector2(_backgroundWidth, 0f);
+        _projectOverviewMenuTransform.anchoredPosition = new Vector2(_outOfScreenPosition, 0f);
         _projectOverviewMenu.gameObject.SetActive(true);
 
         _projectOverviewMenu.Initialize(new PortfolioProjectOverview.Data(
@@ -102,7 +103,7 @@ public class PortfolioMenuController : SnekMonoBehaviour
 
     private void HideProjectOverviewMenu()
     {
-        SlideTransformHorizontally(_projectOverviewMenuTransform, _backgroundWidth)
+        SlideTransformHorizontally(_projectOverviewMenuTransform, _outOfScreenPosition)
             .OnComplete(OnProjectOverviewSlideOut);
 
         _projectOverviewMenu.FadeVideoVolume();
