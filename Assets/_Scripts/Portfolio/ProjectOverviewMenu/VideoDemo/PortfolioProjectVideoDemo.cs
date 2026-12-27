@@ -299,7 +299,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         else
         {
             _videoPreviewController.ActivateMiniPreview(useAnimation);
-            _videoControlsPanelController.MoveControlsPanelToMiniPlayerDefaultPosition();
+            //_videoControlsPanelController.MoveControlsPanelToMiniPlayerDefaultPosition();
         }
 
         Sprite fullscreenButtonSymbol = newFullscreenState ?

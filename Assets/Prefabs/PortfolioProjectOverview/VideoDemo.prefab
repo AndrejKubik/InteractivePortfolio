@@ -120,8 +120,8 @@ MonoBehaviour:
   _videoUnavailableCover: {fileID: 2240330209639787236}
   _mutedSymbol: {fileID: 21300000, guid: 376774b881777b245afaea4e43c8ddbe, type: 3}
   _unmutedSymbol: {fileID: 21300000, guid: 52ba06715f9eb8244ac14e98e3c79dff, type: 3}
-  _playSymbol: {fileID: 21300000, guid: 154cc6f9884cc554ebc6812270d472b5, type: 3}
-  _pauseSymbol: {fileID: 21300000, guid: df0d421cbdf8c104e92fb633e9774e17, type: 3}
+  _playSymbol: {fileID: 21300000, guid: ed899e2bc9897354d882ccffbaedf483, type: 3}
+  _pauseSymbol: {fileID: 21300000, guid: da3623c6ffe06664aabd47c68c138cc0, type: 3}
   _fullscreenOnSymbol: {fileID: 21300000, guid: 4471fb2763b90ce4ab053601b0f07049, type: 3}
   _fullscreenOffSymbol: {fileID: 21300000, guid: f8a9ddb7e6f96a145851c93011ad3d46, type: 3}
 --- !u!114 &7034795860249873091
@@ -984,7 +984,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6222520501639090636, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
-      propertyPath: m_AnchoredPosition.y
+      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6746646465470318214, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}

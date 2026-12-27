@@ -104,8 +104,8 @@ public class PortfolioProjectVideoControlsPanelController : SnekMonoBehaviour, I
         float showProgress = _fullscreenHoverControlsPanelShowTime / _fullscreenHoverControlsPanelShowTimeMax;
         float showProgressCurved = _fullscreenControlsPanelHideCurve.Evaluate(showProgress);
 
-        float hidePositionY = 0f;
-        float showPositionY = _controlsPanelHeight;
+        float hidePositionY = -_controlsPanelHeight;
+        float showPositionY = 0f;
 
         float targetPositionY = Mathf.Lerp(hidePositionY, showPositionY, showProgressCurved);
 
@@ -132,7 +132,7 @@ public class PortfolioProjectVideoControlsPanelController : SnekMonoBehaviour, I
 
     private void MoveControlsPanelToFullscreenPlayerDefaultPosition()
     {
-        _controlsPanel.anchoredPosition = new Vector2(_controlsPanel.anchoredPosition.x, _controlsPanelHeight);
+        _controlsPanel.anchoredPosition = new Vector2(_controlsPanel.anchoredPosition.x, -_controlsPanelHeight);
     }
 
     public bool IsFullscreenControlsPanelVisible()
