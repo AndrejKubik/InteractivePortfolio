@@ -13,8 +13,8 @@ public class SnekPagedCarousel : SnekMonoBehaviour
     [SerializeField] private SnekUIButton _nextPageButton;
 
     [Space(10f)]
-    [SerializeField, Min(0f)] private float _slideDuration = 1f;
-    [SerializeField] private AnimationCurve _slideCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+    [SerializeField, Min(0f)] protected float _slideDuration = 1f;
+    [SerializeField] protected AnimationCurve _slideCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
 
     private SnekPagedCarouselPage[] _pages = null;
     private int _currentPageIndex = 0;
@@ -73,19 +73,19 @@ public class SnekPagedCarousel : SnekMonoBehaviour
         LayoutRebuilder.ForceRebuildLayoutImmediate(_pagesContainer);
     }
 
-    private void OnPreviousPageButtonClick()
+    protected virtual void OnPreviousPageButtonClick()
     {
         if (!IsAnimationRunning())
             ShowPreviousPage();
     }
 
-    private void OnNextPageButtonClick()
+    protected virtual void OnNextPageButtonClick()
     {
         if (!IsAnimationRunning())
             ShowNextPage();
     }
 
-    private bool IsAnimationRunning()
+    protected bool IsAnimationRunning()
     {
         return _activeSlidingTween != null;
     }

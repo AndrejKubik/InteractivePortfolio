@@ -25,6 +25,7 @@ public class PortfolioCategory : SnekMonoBehaviour, ISnekInitializableWithData<P
     [SerializeField] private PortfolioCategoryPagedCarousel _pagedCarousel;
     [SerializeField] private TextMeshProUGUI _categoryTitle;
     [SerializeField] private RectTransform _pagesContainer;
+    
 
     [Space(10f)]
     [SerializeField] private PortfolioCategoryPage _categoryPagePrefab;
