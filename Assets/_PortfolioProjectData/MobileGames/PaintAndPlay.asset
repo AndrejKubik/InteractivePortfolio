@@ -36,6 +36,7 @@ MonoBehaviour:
   - Painting
   - For Children
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/PaintAndPlay.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 81043656af35bd147aec29dc608dcbbf, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=320gCa5HwSY
   ShortDescription: Painting game for children featuring funny characters and multiple
     game modes.

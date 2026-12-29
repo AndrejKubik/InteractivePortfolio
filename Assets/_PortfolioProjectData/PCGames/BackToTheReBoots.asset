@@ -33,6 +33,7 @@ MonoBehaviour:
   - Shooter
   - Top-Down
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/Back.to.the.R.eb.oots.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 81043656af35bd147aec29dc608dcbbf, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=s8jZz2Vb-so
   ShortDescription: Top-down dungeon crawler game about a computer virus trying to
     corrupt the system.

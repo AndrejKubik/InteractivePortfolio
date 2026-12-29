@@ -9,15 +9,15 @@ public class PortfolioProjectVideoPreviewController : SnekMonoBehaviour, ISnekIn
     [SerializeField] private HorizontalLayoutGroup _horizontalLayoutGroup;
     [SerializeField] private RectTransform _scrollRectTransform;
 
-    [Space(10f)]
+    [Space]
     [SerializeField] private RawImage _videoPreview;
 
-    [Space(10f)]
+    [Space]
     [SerializeField] private RectTransform _videoPlayerContainerMini;
     [SerializeField] private AspectRatioFitter _aspectRatioFitterMini;
     [SerializeField] private RectTransform _controlsPanelTransform;
 
-    [Space(10f)]
+    [Space]
     [SerializeField] private RectTransform _videoPlayerContainerFullscreen;
     [SerializeField] private RectTransform _videoPlayerContainerFullscreenBackground;
     [SerializeField] private AspectRatioFitter _aspectRatioFitterFullscreen;
@@ -184,5 +184,10 @@ public class PortfolioProjectVideoPreviewController : SnekMonoBehaviour, ISnekIn
         _layoutElement.preferredWidth = _videoPlayerContainerMini.rect.size.x;
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(_horizontalLayoutGroupTransform);
+    }
+
+    public void SetVideoPreviewMaterial(Material material)
+    {
+        _videoPreview.material = new Material(material);
     }
 }

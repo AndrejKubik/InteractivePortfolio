@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortfolioProjectData
   ProjectName: Snek Utilities
   Thumbnail: {fileID: 21300000, guid: 046638a532cfb814cb570fb172dc8819, type: 3}
+  SmallButtonThumbnailTextureOffset: {x: 0, y: 0}
   DevelopmentState: 2
   StorePageLinks: []
   SmallButtonTags:
@@ -31,6 +32,7 @@ MonoBehaviour:
   - Editor Windows
   - Editor Inspectors
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/Snek.Utilities.Store.Page.Slides.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 81043656af35bd147aec29dc608dcbbf, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=kXL_W3BZAcE
   ShortDescription: Unity editor coding utilities.
   Description: Package with utilities designed to help developers create their own

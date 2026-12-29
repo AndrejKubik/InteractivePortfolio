@@ -36,6 +36,7 @@ MonoBehaviour:
   - Vacuum
   - Stacking
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/CleanMachine.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 71084fa7c9f87bd42ba552f068880e7c, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=-YeikMaAukc
   ShortDescription: Arcade-idle game about cleaning the nature.
   Description: Control a robot which has a mighty vacuum to clean the environment,

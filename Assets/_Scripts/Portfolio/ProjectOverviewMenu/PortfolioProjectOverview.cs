@@ -126,6 +126,7 @@ public class PortfolioProjectOverview : SnekMonoBehaviour, ISnekInitializableWit
 
         _videoDemo.Initialize(new PortfolioProjectVideoDemo.Data(
             _project.GetVideoDemoUrl(),
+            _project.GetVideoPreviewMaterial(),
             _project.GetYoutubeDemoUrl(),
             _slideDuration,
             OnVideoDemoPrepared,

@@ -8,36 +8,39 @@ public class PortfolioProjectData : SnekScriptableObject
 {
     public string ProjectName = string.Empty;
 
-    [Space(10f)]
+    [Space]
     public Sprite Thumbnail;
     public Vector2 SmallButtonThumbnailTextureOffset = Vector2.zero;
 
-    [Space(10f)]
+    [Space]
     public PortfolioProjectDevelopmentState DevelopmentState = PortfolioProjectDevelopmentState.Prototype;
 
-    [Space(10f)]
+    [Space]
     public List<PortfolioProjectStorePageLink> StorePageLinks = new();
 
-    [Space(10f)]
+    [Space]
     public List<string> SmallButtonTags = new();
     public List<string> BigButtonTags = new();
     public List<string> OverviewTags = new();
 
-    [Space(10f)]
+    [Space]
     [TextArea]
     public string VideoDemoUrl = string.Empty;
+
+    [Space]
+    public Material VideoPreviewMaterial;
 
     [TextArea]
     public string YoutubeDemoUrl = string.Empty;
 
-    [Space(10f)]
+    [Space]
     [TextArea(1, 10)]
     public string ShortDescription = string.Empty;
 
-    [Space(10f)]
+    [Space]
     [TextArea(1, 10)]
     public string Description = string.Empty;
 
-    [Space(10f)]
+    [Space]
     public List<PortfolioProjectDevelopmentHighlight> DevelopmentHighlights;
 }

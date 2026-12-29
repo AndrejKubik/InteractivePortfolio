@@ -30,6 +30,7 @@ MonoBehaviour:
   - Game System
   - Plug & Play
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/SnekProduction.Customer-Employee.System.Tutorial.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 81043656af35bd147aec29dc608dcbbf, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=A7KgGtrtVuM
   ShortDescription: Game functionality for idle tycoon games.
   Description: 'Plug & play system for spawning customers and employees, customer

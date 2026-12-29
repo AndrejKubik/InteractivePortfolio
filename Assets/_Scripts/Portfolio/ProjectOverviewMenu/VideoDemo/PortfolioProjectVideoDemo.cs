@@ -14,14 +14,22 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     public readonly struct Data
     {
         public readonly string VideoUrl;
+        public readonly Material VideoPreviewMaterial;
         public readonly string YouTubeUrl;
         public readonly float SlideDuration;
         public readonly Action OnPrepareVideo;
         public readonly Action OnFailPrepareVideo;
 
-        public Data(string videoUrl, string youTubeUrl, float slideDuration, Action onPrepareVideo, Action onFailPrepareVideo)
+        public Data(
+            string videoUrl,
+            Material videoPreviewMaterial,
+            string youTubeUrl,
+            float slideDuration,
+            Action onPrepareVideo,
+            Action onFailPrepareVideo)
         {
             VideoUrl = videoUrl;
+            VideoPreviewMaterial = videoPreviewMaterial;
             YouTubeUrl = youTubeUrl;
             SlideDuration = slideDuration;
             OnPrepareVideo = onPrepareVideo;
@@ -47,6 +55,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     [SerializeField] private Sprite _fullscreenOffSymbol;
 
     private string _videoUrl = string.Empty;
+    private Material _videoPreviewMaterial;
     private string _youTubeUrl = string.Empty;
     private float _slideDuration = 0f;
     private Action _onPrepareVideo = null;
@@ -80,6 +89,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     public void PrepareInitializationData(Data data)
     {
         _videoUrl = data.VideoUrl;
+        _videoPreviewMaterial = data.VideoPreviewMaterial;
         _youTubeUrl = data.YouTubeUrl;
         _slideDuration = data.SlideDuration;
         _onPrepareVideo = data.OnPrepareVideo;
@@ -98,6 +108,9 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     {
         if (string.IsNullOrEmpty(_videoUrl))
             FailValidation("Invalid video URL provided.");
+
+        if (_videoPreviewMaterial == null)
+            FailValidation("Video preview material not assigned.");
 
         if (string.IsNullOrWhiteSpace(_youTubeUrl))
             FailValidation("Invalid youitube URL provided.");
@@ -216,6 +229,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         _videoPreviewController.ApplyAspectRatioToVideoRect(source.width, source.height);
         _videoPreviewController.SetRenderTexture(renderTexture);
         _videoPreviewController.FitVideoPreviewToScreen();
+        _videoPreviewController.SetVideoPreviewMaterial(_videoPreviewMaterial);
 
         _onPrepareVideo?.Invoke();
 
@@ -297,10 +311,7 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
             _videoControlsPanelController.ShowFullscreenControlPanel();
         }
         else
-        {
             _videoPreviewController.ActivateMiniPreview(useAnimation);
-            //_videoControlsPanelController.MoveControlsPanelToMiniPlayerDefaultPosition();
-        }
 
         Sprite fullscreenButtonSymbol = newFullscreenState ?
             _fullscreenOffSymbol : _fullscreenOnSymbol;

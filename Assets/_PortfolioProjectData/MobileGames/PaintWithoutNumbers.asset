@@ -34,6 +34,7 @@ MonoBehaviour:
   - Casual
   - Painting
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/Paint.WIthout.Numbers.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: d115cf870e7ed344c93a23548b2c408d, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=LdbvA2LU_Ss
   ShortDescription: Mandala painting game with pattern repetition and various painting
     tools to choose from.

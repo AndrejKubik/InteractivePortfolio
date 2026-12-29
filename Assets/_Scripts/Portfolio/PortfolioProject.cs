@@ -16,6 +16,7 @@ public class PortfolioProject
     private readonly List<string> _bigButtonTags = new();
     private readonly List<string> _overviewTags = new();
     private readonly string _videoDemoUrl = string.Empty;
+    private readonly Material _videoPreviewMaterial;
     private readonly string _youtubeDemoUrl = string.Empty;
     private readonly string _shortDescription = string.Empty;
     private readonly string _description = string.Empty;
@@ -31,6 +32,7 @@ public class PortfolioProject
         _bigButtonTags = data.BigButtonTags;
         _overviewTags = data.OverviewTags;
         _videoDemoUrl = data.VideoDemoUrl;
+        _videoPreviewMaterial = data.VideoPreviewMaterial;
         _youtubeDemoUrl = data.YoutubeDemoUrl;
         _shortDescription = data.ShortDescription;
         _description = data.Description;
@@ -53,8 +55,14 @@ public class PortfolioProject
         else if (!_videoDemoUrl.StartsWith(DemoVideosBaseUrl))
             FailValidation("Project data video demo link is invalid.", out isDataValid);
 
+        if (_videoPreviewMaterial == null)
+            FailValidation("Project data video preview material not assigned.", out isDataValid);
+
         if (string.IsNullOrWhiteSpace(_youtubeDemoUrl))
             FailValidation("Project data YouTube demo link not assigned.", out isDataValid);
+
+        if (string.IsNullOrEmpty(_shortDescription))
+            FailValidation("Project data short description text not assigned.", out isDataValid);
 
         if (string.IsNullOrEmpty(_description))
             FailValidation("Project data description text not assigned.", out isDataValid);
@@ -133,6 +141,11 @@ public class PortfolioProject
         string fileName = _videoDemoUrl.Replace(DemoVideosBaseUrl, string.Empty);
 
         return ProxyDemoVideosBaseUrl + fileName;
+    }
+
+    public Material GetVideoPreviewMaterial()
+    {
+        return _videoPreviewMaterial;
     }
 
     public string GetYoutubeDemoUrl()

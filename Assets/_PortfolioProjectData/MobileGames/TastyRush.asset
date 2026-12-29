@@ -36,6 +36,7 @@ MonoBehaviour:
   - Merge
   - Drag & Drop
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/Tasty.Rush.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 71084fa7c9f87bd42ba552f068880e7c, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=k9CwpY1n7UQ
   ShortDescription: Clicker-Idle game in which you are an owner of a fast food restaurant.
   Description: Attract customers by clicking, hire new employees, buy upgrades for

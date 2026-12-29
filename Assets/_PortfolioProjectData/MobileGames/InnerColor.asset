@@ -36,6 +36,7 @@ MonoBehaviour:
   - Painting
   - Zen
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/InnerColor.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: d115cf870e7ed344c93a23548b2c408d, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=DPciufiQ8c0
   ShortDescription: Zen painting game with smooth animations, calming music, different
     painting tools, and various visual filters.

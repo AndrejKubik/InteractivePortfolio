@@ -32,6 +32,7 @@ MonoBehaviour:
   - JSON files
   - Editor Windows
   VideoDemoUrl: https://github.com/AndrejKubik/InteractivePortfolio/releases/download/demo-videos/Level.editor.-.Short.Demo.mp4
+  VideoPreviewMaterial: {fileID: 2100000, guid: 81043656af35bd147aec29dc608dcbbf, type: 2}
   YoutubeDemoUrl: https://www.youtube.com/watch?v=oYkcTq7jZ9c
   ShortDescription: Editor tool for creating game levels.
   Description: Editor tool with various features, intended to allow a game designer
