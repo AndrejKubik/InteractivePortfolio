@@ -46,9 +46,9 @@ public static class SnekDOTweenExtensions
         }
     }
 
-    public static Tween DOSnekScale(this RectTransform rectTransform, Vector2 targetValue, float duration, AnimationCurve curve)
+    public static Tween DOSnekScale(this RectTransform rectTransform, Vector3 targetValue, float duration, AnimationCurve curve)
     {
-        Vector2 startValue = rectTransform.localScale;
+        Vector3 startValue = rectTransform.localScale;
 
         return DOTween.To(animateValue, 0f, 1f, duration);
 
@@ -56,7 +56,7 @@ public static class SnekDOTweenExtensions
         {
             float value = curve.Evaluate(t);
 
-            rectTransform.localScale = Vector2.LerpUnclamped(startValue, targetValue, value);
+            rectTransform.localScale = Vector3.LerpUnclamped(startValue, targetValue, value);
         }
     }
 

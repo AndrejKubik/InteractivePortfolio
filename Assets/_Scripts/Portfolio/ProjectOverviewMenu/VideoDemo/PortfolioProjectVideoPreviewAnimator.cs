@@ -1,6 +1,7 @@
 using DG.Tweening;
 using Snek.Utilities;
 using UnityEngine;
+using UnityEngine.UI;
 
 [UseSnekInspector]
 public class PortfolioProjectVideoPreviewAnimator : SnekMonoBehaviour, ISnekInitializableWithData<PortfolioProjectVideoPreviewAnimator.Data>

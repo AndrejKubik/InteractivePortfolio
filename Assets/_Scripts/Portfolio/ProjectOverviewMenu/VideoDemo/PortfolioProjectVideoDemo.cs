@@ -165,7 +165,10 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
     private void Update()
     {
         if (IsVideoTimelineAutoUpdateAllowed())
+        {
             _videoControlsPanelController.SetTimelineProgress(_videoPlayerController.GetVideoProgress());
+            _videoControlsPanelController.SetVideoElapsedTime((float)_videoPlayer.time);
+        }
 
         if (IsFullscreen)
         {
@@ -230,6 +233,8 @@ public class PortfolioProjectVideoDemo : SnekMonoBehaviour, ISnekInitializableWi
         _videoPreviewController.SetRenderTexture(renderTexture);
         _videoPreviewController.FitVideoPreviewToScreen();
         _videoPreviewController.SetVideoPreviewMaterial(_videoPreviewMaterial);
+
+        _videoControlsPanelController.SetVideoTotalLength((float)source.length);
 
         _onPrepareVideo?.Invoke();
 

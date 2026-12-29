@@ -188,6 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortfolioProjectVideoControlsPanelController
   _controlsPanel: {fileID: 5809681728907727446}
+  _elapsedTimeCounter: {fileID: 916049511673676110}
   _videoTimeline: {fileID: 5235894426067751768}
   _volumeSlider: {fileID: 4651308478419652481}
   _volumeMuteButton: {fileID: 8631796209477525130}
@@ -771,6 +772,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3696471186925387911}
     m_Modifications:
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 57111367615275854, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 324291733863706087, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1044,6 +1069,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bef0ff674acf66e4fb4d4fad4ac08591, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortfolioProjectVideoDemoPlayPauseButton
+--- !u!114 &916049511673676110 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 742110428547318484, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}
+  m_PrefabInstance: {fileID: 502986634402710426}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 174f50e9732eff847a48f7699078e7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoPlayerElapsedTimeCounter
 --- !u!224 &1695107645644994766 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1260107128897551188, guid: 9a9747d6af2ea5545b306e774eb2a130, type: 3}

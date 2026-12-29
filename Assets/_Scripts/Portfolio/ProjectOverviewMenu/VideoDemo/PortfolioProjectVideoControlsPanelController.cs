@@ -30,7 +30,8 @@ public class PortfolioProjectVideoControlsPanelController : SnekMonoBehaviour, I
 
     [SerializeField] private RectTransform _controlsPanel;
 
-    [Space(10f)]
+    [Space]
+    [SerializeField] private VideoPlayerElapsedTimeCounter _elapsedTimeCounter;
     [SerializeField] private PortfolioProjectVideoDemoTimeline _videoTimeline;
     [SerializeField] private VideoPlayerVolumeSlider _volumeSlider;
     [SerializeField] private AudioMuteButton _volumeMuteButton;
@@ -64,6 +65,7 @@ public class PortfolioProjectVideoControlsPanelController : SnekMonoBehaviour, I
     {
         ValidateEssentialComponent(_controlsPanel, nameof(_controlsPanel));
 
+        ValidateEssentialComponent(_elapsedTimeCounter, nameof(_elapsedTimeCounter));
         ValidateEssentialComponent(_videoTimeline, nameof(_videoTimeline));
         ValidateEssentialComponent(_volumeSlider, nameof(_volumeSlider));
         ValidateEssentialComponent(_volumeMuteButton, nameof(_volumeMuteButton));
@@ -143,6 +145,16 @@ public class PortfolioProjectVideoControlsPanelController : SnekMonoBehaviour, I
     public void SetTimelineProgress(float newValue)
     {
         _videoTimeline.SetValue(newValue, false);
+    }
+
+    public void SetVideoElapsedTime(float newTime)
+    {
+        _elapsedTimeCounter.SetElapsedTIme(newTime);
+    }
+
+    public void SetVideoTotalLength(float newTime)
+    {
+        _elapsedTimeCounter.SetTotalVideoLength(newTime);
     }
 
     public bool IsTimelineSliderHandleHeld()
