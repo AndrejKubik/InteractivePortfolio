@@ -107,7 +107,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
         if (_loadingOverlay.activeSelf)
             ShowHoverHighlight(true);
         else
-            ShowHoverHighlight(_hoverHighlight.rectTransform.IsHovered(_parentCanvas));
+            ShowHoverHighlight(AllProjectsMenu.IsButtonHoverEnabled && IsHovered());
     }
 
     protected override void OnDispose()
@@ -176,6 +176,11 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
             _targetHoverHighlightAlpha = 0f;
 
         _hoverHighlight.color = _hoverHighlight.color.ChangeAlpha(_targetHoverHighlightAlpha);
+    }
+
+    private bool IsHovered()
+    {
+        return _hoverHighlight.rectTransform.IsHovered(_parentCanvas);
     }
 
     private void OnRequestShowAllProjects()
