@@ -29,18 +29,32 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
 
     [SerializeField] private TextMeshProUGUI _projectName;
     [SerializeField] private Image _thumbnail;
+    [SerializeField] private Image _hoverHighlight;
     [SerializeField] private PortfolioProjectDevelopmentStateTag _developmentStateTag;
     [SerializeField] private GameObject _loadingOverlay;
 
     [Space(10f)]
     [SerializeField] private ButtonType _buttonType = ButtonType.SmallButton;
 
+    [Min(0f)]
+    [SerializeField] private float _hoverAnimationCycleDuration = 1.2f;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float _hoverMinAlpha = 0.05f;
+    
+    [Range(0f, 1f)]
+    [SerializeField] private float _hoverMaxAlpha = 0.1f;
+
+    private Canvas _parentCanvas;
     private EventManager _eventManager;
     private PortfolioProjectTagController _tagController;
+
     private PortfolioProject _project;
     private Material _thumbnailMaterial;
 
     private const string ThumbnailTextureOffsetKeyword = "_MainTextureOffset";
+
+    private float _targetHoverHighlightAlpha = 0f;
 
     public void PrepareInitializationData(Data data)
     {
@@ -50,6 +64,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
 
     protected override void OnInitialize()
     {
+        GetEssentialComponent(out _parentCanvas, SnekGetComponentContext.Parents);
         GetEssentialComponent(out _tagController);
 
         base.OnInitialize();
@@ -64,6 +79,7 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
 
         ValidateEssentialComponent(_projectName, nameof(_projectName));
         ValidateEssentialComponent(_thumbnail, nameof(_thumbnail));
+        ValidateEssentialComponent(_hoverHighlight, nameof(_hoverHighlight));
         ValidateEssentialComponent(_developmentStateTag, nameof(_developmentStateTag));
         ValidateEssentialComponent(_loadingOverlay, nameof(_loadingOverlay));
 
@@ -86,17 +102,12 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
         base.OnInitializationSuccess();
     }
 
-    private void UpdateThumbnail()
+    protected override void OnUpdate()
     {
-        _thumbnail.sprite = _project.GetThumbnail();
-
-        if (_buttonType != ButtonType.SmallButton)
-            return;
-
-        _thumbnailMaterial = new Material(_thumbnail.material);
-        _thumbnailMaterial.SetVector(ThumbnailTextureOffsetKeyword, _project.GetSmallButtonThumbnailTextureOffset());
-        
-        _thumbnail.material = _thumbnailMaterial;
+        if (_loadingOverlay.activeSelf)
+            ShowHoverHighlight(true);
+        else
+            ShowHoverHighlight(_hoverHighlight.rectTransform.IsHovered(_parentCanvas));
     }
 
     protected override void OnDispose()
@@ -113,6 +124,19 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
         _eventManager.OnRequestShowAllProjects += OnRequestShowAllProjects;
 
         _eventManager.RequestProjectOverview(_project);
+    }
+
+    private void UpdateThumbnail()
+    {
+        _thumbnail.sprite = _project.GetThumbnail();
+
+        if (_buttonType != ButtonType.SmallButton)
+            return;
+
+        _thumbnailMaterial = new Material(_thumbnail.material);
+        _thumbnailMaterial.SetVector(ThumbnailTextureOffsetKeyword, _project.GetSmallButtonThumbnailTextureOffset());
+
+        _thumbnail.material = _thumbnailMaterial;
     }
 
     private void CreateProjectTags()
@@ -133,6 +157,25 @@ public class PortfolioProjectButton : SnekUIButton, ISnekEndlessCarouselElement,
 
         foreach (string tag in tagsList)
             _tagController.CreateTag(tag);
+    }
+
+    private void ShowHoverHighlight(bool newState)
+    {
+        if(newState == true)
+        {
+            float motionLengthOneDirection = _hoverMaxAlpha - _hoverMinAlpha;
+            float motionLengthBothDirections = motionLengthOneDirection * 2f;
+
+            _targetHoverHighlightAlpha = _hoverMinAlpha;
+
+            _targetHoverHighlightAlpha += Mathf.PingPong(
+                motionLengthBothDirections * Time.time / _hoverAnimationCycleDuration,
+                motionLengthOneDirection);
+        }
+        else
+            _targetHoverHighlightAlpha = 0f;
+
+        _hoverHighlight.color = _hoverHighlight.color.ChangeAlpha(_targetHoverHighlightAlpha);
     }
 
     private void OnRequestShowAllProjects()
