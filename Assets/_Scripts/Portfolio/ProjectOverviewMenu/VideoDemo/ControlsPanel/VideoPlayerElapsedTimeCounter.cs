@@ -1,44 +1,27 @@
 using Snek.Utilities;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 [UseSnekInspector]
 public class VideoPlayerElapsedTimeCounter : SnekMonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI _label;
-
-    private float _totalVideoLength = 0f;
-    private float _elapsedTime = 0f;
+    [SerializeField] private TextMeshProUGUI _elapsedTimeLabel;
+    [SerializeField] private TextMeshProUGUI _totalVideoLengthLabel;
 
     protected override void Validate()
     {
-        ValidateEssentialComponent(_label, nameof(_label));
+        ValidateEssentialComponent(_elapsedTimeLabel, nameof(_elapsedTimeLabel));
+        ValidateEssentialComponent(_totalVideoLengthLabel, nameof(_totalVideoLengthLabel));
     }
 
     public void SetTotalVideoLength(float time)
     {
-        _totalVideoLength = time;
-
-        UpdateText();
+        _totalVideoLengthLabel.SetText(GetFormattedTimeText(time));
     }
 
     public void SetElapsedTIme(float time)
     {
-        _elapsedTime = time;
-
-        UpdateText();
-    }
-
-    private void UpdateText()
-    {
-        string totalVideoLengthText = GetFormattedTimeText(_totalVideoLength);
-        string elapsedTimeText = GetFormattedTimeText(_elapsedTime);
-
-        _label.SetText($"{elapsedTimeText} / {totalVideoLengthText}");
-
-        //Canvas.ForceUpdateCanvases();
-        //_label.ForceMeshUpdate();
+        _elapsedTimeLabel.SetText(GetFormattedTimeText(time));
     }
 
     private string GetFormattedTimeText(float rawTime)
